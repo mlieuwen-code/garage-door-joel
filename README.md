@@ -1,0 +1,33 @@
+# Garage Door Joel
+
+A retro dungeon crawler for phone, tablet or keyboard. Joel came to install a garage door opener. It installed him.
+
+Seven floors so far: the stolen garages, a flooded parkade, a blacked-out parkade, a stolen suburb, an endless mall, Head Office and the TV studio. Runs are saved on the device you play on.
+
+## Controls
+
+| | Touch | Keyboard |
+|---|---|---|
+| Move | Thumb stick (left or right thumb) | WASD or arrows |
+| Hit, talk, use | Big button | Space |
+| Roll | Blue button | Shift |
+| Goat | Goat button | G |
+| Potion | Potion button | H |
+| Bag | Bag | I |
+
+## Changing the game
+
+Everything is plain JavaScript in `src/`. All the art and sound is made in code, so there are no image or audio files. After a change, run `python3 build.py` to rebuild `index.html`, and raise the number at the top of `sw.js` so installed copies update.
+
+| File | What's in it |
+|---|---|
+| `game.js` | Rooms, fighting, loot, drawing |
+| `floors.js` | Floor themes, monster and boss behaviour |
+| `mall.js`, `office.js`, `studio.js` | Floors 5, 6 and 7 |
+| `art.js`, `art2.js` | Pixel art |
+| `words.js`, `words2.js` | Story, jokes, gear |
+| `story.js` | The intro, the training room, Dennis |
+| `ui.js` | Menus and controls |
+| `sound.js` | Music and sound effects |
+
+Fonts: Silkscreen and VT323, both under the SIL Open Font License.
