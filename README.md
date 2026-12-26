@@ -25,6 +25,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `floors.js` | Floor themes, monster and boss behaviour |
 | `mall.js`, `office.js`, `studio.js` | Floors 5, 6 and 7 |
 | `art.js`, `art2.js` | Pixel art |
+| `wear.js` | How Joel looks in each hat, pair of boots and pocket item |
 | `words.js`, `words2.js` | Story, jokes, gear |
 | `story.js` | The intro, the training room, Dennis |
 | `ui.js` | Menus and controls |
