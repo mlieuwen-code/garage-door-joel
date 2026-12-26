@@ -19,6 +19,8 @@ img{image-rendering:pixelated;display:block}
 #hud,#pad,#btns,#stick,#toast,#boss{visibility:hidden}.in #hud,.in #toast,.in #boss{visibility:visible}.in.touch #pad,.in.touch #btns,.in.touch #stick{visibility:visible}
 #hud{position:absolute;inset:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) 10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;pointer-events:none;max-width:900px;margin:auto}
 .bar{position:relative;height:20px;background:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 1px #fff3}.bar i{display:block;height:100%;background:var(--pink);box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff5}.bar b{position:absolute;inset:0;font:18px/14px Vt;text-align:center;color:#fff;text-shadow:1px 1px 0 var(--ink),-1px 1px 0 var(--ink)}
+#mp{height:9px;margin-top:3px;display:none}#mp i{background:#5f8cff;box-shadow:none}.mage #mp{display:block}
+#mag{display:none!important}.mage #mag{display:grid!important;right:68px;bottom:156px;width:62px;height:62px;background:#6a4ab0}.mage.rsteer #mag{right:auto;left:68px}#mag.off img{opacity:.55}.mage #boss{bottom:calc(244px + env(safe-area-inset-bottom))}.cls{display:flex;gap:10px;align-items:center;background:#6a4ab055;padding:8px;border:3px solid var(--ink)}.cls b,.cls small{display:block}.cls img{flex:none}.clsbig{display:flex;justify-content:center;align-items:flex-end;gap:26px}
 #xp{height:9px;margin-top:3px}#xp i{background:var(--gold);box-shadow:none}
 .vit{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px;max-width:260px}#lv{background:var(--gold);color:var(--ink);font:28px/27px Vt;text-align:center;border:3px solid var(--ink);height:33px}
 .bits{display:flex;gap:12px;font:20px/18px Vt;margin-top:5px;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}.bits span{display:flex;gap:5px;align-items:center;white-space:nowrap}
@@ -60,7 +62,7 @@ body:not(.touch) #thumb{display:none}
 #panel{position:absolute;inset:0;z-index:5;background:#0b0711cc;display:grid;place-items:center;padding:14px}#pin{width:min(100%,480px);max-height:100%;overflow-y:auto;touch-action:pan-y;background:var(--plum);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--gold);padding:18px;display:flex;flex-direction:column;gap:10px}
 #pin>*{flex:none}#pin h2{margin:0;font:700 25px/1.1 Silk;color:var(--gold);text-align:center}#pin h3{margin:6px 0 0;font:700 16px Silk;color:var(--mint)}#pin p{margin:0;text-align:center}#pin .hint{color:#c9b8d6;font-size:19px}.brenda{color:var(--mint)}#pin .gold{display:flex;gap:8px;justify-content:center;align-items:center;font-weight:700}
 .cards{display:grid;gap:10px}.cards button{display:grid;gap:2px;text-align:left}.cards b{font-size:24px;color:var(--gold)}.cards span{font-weight:400}
-.list{display:grid;gap:8px}.list button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:8px 12px}.list img{max-height:44px;object-fit:contain}.list small{display:block;font-weight:400;font-size:18px;color:#d9cbe4}.list em{font:26px Vt;color:var(--gold)}.list [aria-pressed=true]{background:#8a4a1e;box-shadow:0 0 0 3px var(--gold)}
+.list{display:grid;gap:8px}.list button{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:8px 12px}.list img{max-height:58px;max-width:58px;object-fit:contain;justify-self:center}.list small{display:block;font-weight:400;font-size:18px;color:#d9cbe4}.list em{font:26px Vt;color:var(--gold)}.list [aria-pressed=true]{background:#8a4a1e;box-shadow:0 0 0 3px var(--gold)}
 .bigbox{background:none;border:0;box-shadow:none;margin:auto;animation:hop .7s infinite alternate steps(4)}@keyframes hop{to{transform:translateY(-10px) rotate(2deg)}}
 .prize{display:grid;justify-items:center;gap:6px;text-align:center;background:var(--plum2);border:3px solid var(--ink);padding:14px}.prize b{font-size:26px;color:#c3cde0}.prize.r1 b{color:var(--mint)}.prize.r2 b{color:var(--gold)}.prize.r3 b{color:#ff7ab4}
 #pin .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pin .stats span{background:var(--ink);padding:7px}
@@ -73,19 +75,19 @@ body:not(.touch) #thumb{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="stage"><canvas id="cv" aria-label="The dungeon"></canvas>
-<div id="hud"><div><div class="vit"><div id="lv">1</div><div><div class="bar"><i id="hpf"></i><b id="hpt"></b></div><div class="bar" id="xp"><i id="xpf"></i></div></div></div><div class="bits"><span id="cic"><span id="coin">0</span></span><span><i class="dot"></i><span id="view">0</span> watching</span></div></div>
+<div id="hud"><div><div class="vit"><div id="lv">1</div><div><div class="bar"><i id="hpf"></i><b id="hpt"></b></div><div class="bar" id="xp"><i id="xpf"></i></div><div class="bar" id="mp"><i id="mpf"></i></div></div></div><div class="bits"><span id="cic"><span id="coin">0</span></span><span><i class="dot"></i><span id="view">0</span> watching</span></div></div>
 <div id="right"><div id="time">12:00</div><canvas id="map" width="64" height="56" aria-label="Map"></canvas><button id="bagb">Bag <span id="bxi"></span><span id="boxn">0</span></button></div></div>
 <div id="boss" hidden><span id="bossn"></span><div class="bar"><i id="bossf"></i></div></div>
 <div id="toast" role="status"></div>
 <div id="pad"></div><div id="stick"><div id="knob"></div></div>
-<div id="btns"><button id="atk" data-t="" aria-label="Attack or use"></button><button id="roll" aria-label="Roll"><s id="rollcd"></s></button><button id="goatb" aria-label="Goat charge"><s id="goatcd"></s></button><button id="pot" aria-label="Drink potion"><span id="potn">1</span></button></div>
+<div id="btns"><button id="atk" data-t="" aria-label="Attack or use"></button><button id="roll" aria-label="Roll"><s id="rollcd"></s></button><button id="goatb" aria-label="Goat charge"><s id="goatcd"></s></button><button id="pot" aria-label="Drink potion"><span id="potn">1</span></button><button id="mag" aria-label="Cast a spell"><span id="magi"></span><s id="magcd"></s></button></div>
 <div id="card"></div>
 <div id="cue"></div>
 <div id="hint" hidden><b id="hintt"></b><button id="hintskip">Skip training</button></div>
 <button id="proact" class="go" hidden></button><button id="proskip" hidden>Skip intro</button>
 <div id="talk" hidden><div id="tbox"><img id="tface" alt=""><div id="tname"></div><p id="ttext"></p><div id="tfoot"><button id="tskip">Skip</button><span id="tnext">Tap to go on</span></div></div></div>
 <div id="panel" hidden role="dialog" aria-modal="true"><div id="pin"></div></div>
-<div id="title"><div><h1>Garage Door Joel</h1><p>He came to install an opener.<br>It installed him.</p></div><div id="menu"><button id="cont" class="go" hidden></button><button id="new" class="go">Clock in</button><button id="thumb">Steer with: left thumb</button><small id="best"></small><small class="keys">Move: WASD or arrows. Hit and talk: Space. Roll: Shift. Goat: G. Potion: H. Bag: I.</small></div></div>
+<div id="title"><div><h1>Garage Door Joel</h1><p>He came to install an opener.<br>It installed him.</p></div><div id="menu"><button id="cont" class="go" hidden></button><button id="new" class="go">Clock in</button><button id="thumb">Steer with: left thumb</button><small id="best"></small><small class="keys">Move: WASD or arrows. Hit and talk: Space. Roll: Shift. Goat: G. Potion: H. Spell: F. Bag: I.</small></div></div>
 </div>
 <script>
 @JS@

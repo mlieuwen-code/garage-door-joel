@@ -13,6 +13,7 @@ Seven floors so far: the stolen garages, a flooded parkade, a blacked-out parkad
 | Roll | Blue button | Shift |
 | Goat | Goat button | G |
 | Potion | Potion button | H |
+| Spell (after P2) | Purple button | F |
 | Bag | Bag | I |
 
 ## Changing the game
@@ -30,6 +31,8 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `story.js` | The intro, the training room, Dennis |
 | `ui.js` | Menus and controls |
 | `buzz.js` | Vibration |
+| `icons.js` | Detailed pictures of every item |
+| `classes.js` | Classes, spells and mana |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
