@@ -29,6 +29,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `words.js`, `words2.js` | Story, jokes, gear |
 | `story.js` | The intro, the training room, Dennis |
 | `ui.js` | Menus and controls |
+| `buzz.js` | Vibration |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
