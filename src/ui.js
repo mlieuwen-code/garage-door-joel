@@ -103,5 +103,5 @@ function titlePic(t){if(t>tjAt||tjAt>t+3){tjAt=t+1;const a=titleJoel(1),b=titleJ
   const f=(t*7|0)%2,cx=VW/2|0,S=3;const big=(n,x,y)=>{const a=ART[n];X.fillStyle='#0b071177';X.fillRect(x-a.width*S/2+4,y-3,a.width*S-8,6);X.drawImage(a,x-a.width*S/2|0,y-a.height*S,a.width*S,a.height*S)};big('goat'+f,cx-42,fl+31);{const a=ART[tjN[f]],d=a.height>30?3:0;big(tjN[f],cx+26,fl+(d?22:30)+d*S)}if(tjW){X.save();X.translate(cx+26+7*S,fl+30-9*S);X.scale(S,S);gripped(tjW,1);X.restore()}
   const g=X.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#0b0711');g.addColorStop(.3,'#0b071100');g.addColorStop(.72,'#0b071100');g.addColorStop(1,'#0b0711');X.fillStyle=g;X.fillRect(0,0,VW,VH)}
 let last=0;function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;tick(dt,t/1000)}
-function tick(dt,t){if(mode==='title'){titlePic(t);return}if(SCENE){sceneTick(dt);return}if(P){proTick(dt);return}if(!p)return;if(mode==='talk')talkStep(dt);
+function tick(dt,t){if(mode==='title'){titlePic(t);return}if(SCENE){sceneTick(dt);return}if(P){proTick(dt);return}if(!p)return;pzTime(dt);if(mode==='talk')talkStep(dt);
   if(mode==='play'){if(frozen>0)frozen-=dt;else for(let n=Math.max(1,Math.ceil(dt/.017)),i=0;i<n&&mode==='play';i++)update(dt/n)}toast(dt);draw(mode==='play'||mode==='dead'?dt:0.0001);if((hudT-=dt)<=0){hudT=.08;hud()}}
