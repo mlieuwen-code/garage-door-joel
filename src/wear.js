@@ -32,5 +32,5 @@ const POCKET={
  lanyard:(r,d)=>{if(d==='u')r(5,10,6,1,'#24507a');else{const x=d==='d'?6:8;r(x-1,10,1,2,'#24507a');r(x+3,10,1,2,'#24507a');r(x-1,12,5,4,'#fff');r(x-1,12,5,1,'#c9304a');r(x,13,2,2,'#e8b08a');r(x+2,13,1,1,INK)}},
  rose:(r,d)=>{if(d==='u')return;const x=d==='d'?4:9;r(x,10,3,2,'#e03556');r(x+1,10,1,1,'#ff8a9a');r(x+1,12,1,3,'#3f9a5a');r(x+2,13,1,1,'#3f9a5a')},
  star:(r,d)=>{if(d==='u')return;const x=d==='d'?3:8;r(x+2,10,1,1,'#fff6c0');r(x,11,5,1,'#ffce3a');r(x+1,12,3,1,'#ffce3a');r(x+1,13,1,1,'#ffce3a');r(x+3,13,1,1,'#ffce3a')}};
-function dressed(look,n){const g=s=>gear(s)?.i,h=g('hat'),b=g('boots'),t=g('trinket');if(!h&&!b&&!t&&!p.cls)return'h'+look+n;const k=['h'+look+n,h,b,t,p.cls].join('_');
-  if(!ART[k])ART[k]=pic(28,34,(r0,e0)=>{const r=(x,y,w,h,c)=>r0(x+6,y+13,w,h,c),e=(x,y,a,b,c)=>e0(x+6,y+13,a,b,c);joelPic(r,e,look,n,{h,b,t,c:p.cls})});return k}
+function dressed(look,n){const g=s=>gear(s)?.i,h=g('hat'),b=g('boots'),t=g('trinket');if(!h&&!b&&!t&&!p.cls)return'h'+look+n;const k=['h'+look+n,h,b,t,p.cls,p.sub].join('_');
+  if(!ART[k])ART[k]=pic(28,34,(r0,e0)=>{const r=(x,y,w,h,c)=>r0(x+6,y+13,w,h,c),e=(x,y,a,b,c)=>e0(x+6,y+13,a,b,c);joelPic(r,e,look,n,{h,b,t,c:p.cls,s:p.sub})});return k}

@@ -33,6 +33,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `buzz.js` | Vibration |
 | `icons.js` | Detailed pictures of every item |
 | `classes.js` | Classes, spells and mana |
+| `subs.js` | The eight subclasses |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

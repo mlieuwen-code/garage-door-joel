@@ -13,7 +13,7 @@ const ART={};
 const skin='#e0a47c',skin2='#c07f5c';
 /* the hero: garage door technician */
 function joelPic(r,e,d,n,o){
-  const a=n===1?1:0,b=n===2?1:0,navy='#3a4668',nav2='#2a3350',T=o&&o.c&&CLASS[o.c].shirt,vest=T?T[0]:'#4f86a8',ves2='#7a4a2a',sl=T?T[1]:'#447594',F=o&&FEET[o.b];
+  const a=n===1?1:0,b=n===2?1:0,navy='#3a4668',nav2='#2a3350',T=o&&o.c&&(o.s?SUB[o.s]:CLASS[o.c]).shirt,vest=T?T[0]:'#4f86a8',ves2='#7a4a2a',sl=T?T[1]:'#447594',F=o&&FEET[o.b];
   const shoe=(x,y,w)=>{if(!F){r(x,y,w,2,'#5b3a24');return}if(F[0])r(x,y-2,w===5?4:w,2,F[0]);r(x,y,w,1,F[1]);if(d==='s')r(x+w-2,y,2,1,F[3]);if(d==='d')r(x+(w===4?1:0),y,2,1,F[3]);if(F[4]){r(x,y+1,1,1,F[2]);r(x+w-1,y+1,1,1,F[2]);r(x+(w>>1),y+1,1,1,F[2])}else r(x,y+1,w,1,F[2])};
   if(d==='s'){r(5-a*2+b,16,4,4-b,nav2);r(8+a-b*2,16,4,4-a,navy);shoe(5-a*2+b,19-b,5);shoe(8+a-b*2,19-a,5)}
   else{r(4,16,3,4-a,navy);r(9,16,3,4-b,navy);shoe(3,19-a,4);shoe(9,19-b,4)}
