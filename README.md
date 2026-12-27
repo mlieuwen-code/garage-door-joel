@@ -38,6 +38,8 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `death.js` | What happens when Joel dies |
 | `books.js` | Spell books |
 | `cards.js` | Item, spell and monster cards, and the vending machine |
+| `papers.js` | Memos sorted by floor and citations sorted by kind |
+| `report.js` | Brenda's grades at the end of each floor |
 | `bench.js` | The workbench, scrap, weapon parts, blueprints, writing your own spell and the practice range |
 | `works.js` | Floor 8 (the Warehouse), floor 23 (the Master Opener) and the Chairman |
 | `ending.js` | The lift ride, the red handle, the ending, the credits and Callbacks |

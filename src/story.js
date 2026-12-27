@@ -52,7 +52,7 @@ function hint(t,b){const h=$('hint');h.hidden=!t;for(const i of['stick','atk','r
 $('hintskip').onclick=()=>{SFX.tap();endTraining(true)};
 
 /* ---------- memos, and things to ask Dennis ---------- */
-function readMemo(i,back){mode='menu';SFX.open();const m=MEMO[i];panel(`<div class="paper"><h2>${m[0]}</h2><p>${m[1]}</p></div><p class="hint">Memo ${i+1} of ${MEMO.length}. You can read these again in your bag.</p><button id="close" class="go">${back?'Back':'Pocket it'}</button>`);$('close').onclick=()=>{SFX.tap();closePanel();if(back)bag();else{checkpoint();if(G.memos>=4)cite('memo')}}}
+function readMemo(i,back){mode='menu';SFX.open();const m=MEMO[i];panel(`<div class="paper"><h2>${m[0]}</h2><p>${m[1]}</p></div><p class="hint">Memo ${i+1} of ${MEMO.length}. You can read these again in your bag.</p><button id="close" class="go">${back?'Back':'Pocket it'}</button>`);$('close').onclick=()=>{SFX.tap();if(back)return back();closePanel();{checkpoint();if(G.memos>=4)cite('memo')}}}
 function askDennis(){mode='menu';const L=ASK.map((q,i)=>[q,i]).filter(([q])=>!q[2]||q[2](G));panel(`<img src="${url(ART.pToad[0])}" alt="" class="face"><h2>Dennis</h2><p>"Go on, then. I've got nowhere to be."</p><div class="list ask">${L.map(([q,i])=>`<button data-q="${i}" class="${G.asked.includes(i)?'old':''}">${q[0]}</button>`).join('')}</div>${closer}`);onClose();
   $('pin').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(!G.asked.includes(i))G.asked.push(i);SFX.tap();closePanel();talk(ASK[i][1],askDennis)})}
 

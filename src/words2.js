@@ -75,7 +75,7 @@ GEAR.push(
  {s:'weapon',n:'Gate arm',d:'Goes up. Comes down. Everyone in between has a bad day.',i:'arm',q:1,f:2,dmg:23,rate:.55,reach:32,kb:230},
  {s:'trinket',n:'Pine air freshener',d:'New Car scent. Monsters pause to remember better times.',i:'pine',q:1,f:2,def:2,view:.15},
  {s:'hat',n:'Headlamp',d:'Now YOU are the headlights.',i:'lamp',q:1,f:3,hp:25,glow:55},
- {s:'weapon',n:'Leaf blower',d:'Blows leaves, gnomes, minds.',i:'blower',q:2,f:3,dmg:15,rate:.21,shot:1,kb:190},
+ {s:'weapon',n:'Leaf blower',d:'Nobody has raked down here in nine hundred years. The leaves dried out, went sharp as roof tin, and learned to hate. You supply the wind.',i:'blower',sk:'leaf',q:2,f:3,dmg:15,rate:.21,shot:1,kb:190},
  {s:'weapon',n:'Hedge trimmer',d:'Tidies up. Tidies EVERYTHING up.',i:'trimmer',q:3,f:4,dmg:14,rate:.13,reach:23,kb:50},
  {s:'hat',n:'The Gnome King\'s hat',d:'Heavy is the head. Pointy is the hat.',i:'ghat',q:3,f:4,hp:55,crit:.12,dmg:4});
 
