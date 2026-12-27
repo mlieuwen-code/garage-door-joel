@@ -1,5 +1,5 @@
 /* ---------- the clock keeps going while he fixes a door ---------- */
-let inPz=0,pzLive=0;const pzClock=()=>{const t=Math.max(0,Math.ceil(G.time));return G.won?'Clear':(t/60|0)+':'+String(t%60).padStart(2,'0')};
+let inPz=0,pzLive=0;const pzClock=()=>{const t=Math.max(0,Math.ceil(G.time));return G.won?'Clear':(t/60|0)+':'+String(t%60).padStart(2,'0')+pzPart()};
 const panelC=panel;panel=function(h,cls){pzLive=inPz;panelC(h,cls);if(!pzLive)return;const c=document.createElement('div');c.id='pzt';c.textContent=pzClock();c.className=G.time<60&&!G.won?'hot':'';const h2=$('pin').querySelector('h2');h2.after(c)};
 const timed=f=>function(...a){inPz=1;try{return f(...a)}finally{inPz=0}};
 pzWind=timed(pzWind);pzPanels=timed(pzPanels);pzBalance=timed(pzBalance);pzBreaker=timed(pzBreaker);pzCode=timed(pzCode);pzDip=timed(pzDip);pzChain=timed(pzChain);pzJam=timed(pzJam);pzWire=timed(pzWire);

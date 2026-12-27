@@ -7,6 +7,11 @@ Object.assign(PZ,{wind:['Wind the spring','The spring has snapped. Nobody\'s lif
  code:['Crack the keypad','The last guy tried to guess the code. He wrote down how close he got. Then something ate him.'],wire:['Wire the opener','Somebody\'s ripped the wiring out of the opener. Join it all back up.'],dip:['Match the remote','Old opener, new remote. The little switches inside have got to match.'],chain:['Run the chain','The chain\'s off. Run it from the motor to the door.']});
 [null,['wind'],['panels','jam'],['balance','breaker'],['sensor','code'],['wind','wire'],['panels','breaker'],['sensor','wire'],['balance','jam'],['dip','code'],['jam','chain'],['sensor','dip'],['balance','chain'],['panels','wire']].forEach((L,f)=>{PZBY[f]=L});
 /* why there's a garage door here, and what turns out to be behind it */
+const BAY2=[
+ ['A dentist with a garage door. That\'s where he kept the good chair.','Four hundred plaster casts of teeth. They\'re all smiling.'],
+ ['Hotel garage. Valet parking, no valet, no cars. Forty dollars a night.','Nine hundred tiny shampoos. Somebody\'s been stocking up.'],
+ ['Customer collection point. Nobody has ever been collected.','A shelf. Still in the box. There\'s a skeleton holding the instructions.'],
+ ['They test the doors here. This one failed. They kept it.','A crate of page twos. Thousands of them. Nobody ever put them in.']];
 const BAY=[null,
  ['A garage door, in a garage. Finally, something that makes sense.','A lawnmower, nine tins of paint and a box marked MISC. It\'s perfect.'],
  ['Parkade storage. The door\'s stuck and the good stuff\'s behind it.','A canoe. Somebody planned ahead.'],
@@ -20,7 +25,7 @@ const BAY=[null,
  ['The party room\'s behind a garage door. That says a lot about the party.','The clown. He\'s on his break. He waved.'],
  ['Duck storage. Listen. ...Quacking.','Ducks. So many ducks. They all turned round.'],
  ['Cargo hold. On a ship. With a garage door. Don\'t ask me.','Lifeboats! ...They\'re cardboard.'],
- ['No such floor, kid. But there\'s a door on it.','It\'s my garage. ...No. It\'s painted to look like my garage.'],['','']];
+ ['No such floor, kid. But there\'s a door on it.','It\'s my garage. ...No. It\'s painted to look like my garage.'],...BAY2,['','']];
 const pzHello=m=>{const first=!rooms.some(q=>q&&q!==m&&q.pz&&G.rooms[q.c]?.hello);return first?BAY[G.floor][0]:PZ[m.pz][1]};
 const doorOf=m=>props.find(q=>q.k==='gd'&&q.room===m.c);
 

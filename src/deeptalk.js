@@ -65,8 +65,8 @@ Object.assign(TALK,{
   say('hero','Stand back from the door, folks. I do this for a living.'),say('hero','...It\'s not stuck. It\'s not even locked. Something\'s HOLDING it. From underneath.'),say('dustin','Twenty-three. It holds every door there is, buddy.'),say('hero','Then I\'m going to go and make it let go.'),say('toad','Hang on. I\'ve got... Sam gave it back to me. It\'ll go under the door.'),say('door','...It\'s a birthday card. Is this a FOOT?'),say('toad','Happy birthday, kid. We\'ll be right back.')],
  door13b:[say('door','Mm, mm-hm, mm, mm-hm...'),say('hero','Not long now, folks.'),say('door','We\'re all right. Take your time. Do it properly.'),say('hero','...I like her.')]});
 /* later floors, now that they know she's down there */
-after(TALK.floor14,'I landed on the plumber',say('dustin','I SAID that one works. I didn\'t say it stops.'));
-after(TALK.dennis14,'That\'s why I got up off the couch',say('toad','And, kid? Eleven people up there are sitting behind a door that\'s only shut because this thing says so. No pressure.'),say('hero','A little pressure\'s good. It\'s how springs work.'));
+after(TALK.floor18,'I landed on the plumber',say('dustin','I SAID that one works. I didn\'t say it stops.'));
+after(TALK.dennis18,'That\'s why I got up off the couch',say('toad','And, kid? Eleven people up there are sitting behind a door that\'s only shut because this thing says so. No pressure.'),say('hero','A little pressure\'s good. It\'s how springs work.'));
 {const i=HOME.findIndex(l=>l.t.includes('I know that tune')),j=HOME.findIndex(l=>l.t.includes('You\'ve got a two o\'clock'));HOME.splice(i,j-i,say('toad','...That\'s the birthday one.'),say('marlo','There you are. I\'d know that foot anywhere.'),say('toad','I\'m a toad, Marlo.'),say('marlo','I can see that. You never did look after your skin.'),say('toad','I haven\'t got... there\'s no practice. There\'s no chairs...'))}
 ASK.find(a=>a[0].startsWith('What\'s on floors nine'))[2]=g=>g.floor===8&&!g.shift;
 ASK.find(a=>a[0]==='What will you do when we get out?')[2]=g=>g.floor===8;
