@@ -23,9 +23,9 @@ ART.post=pic(24,24,r=>{r(10,14,4,10,'#7a4a2a');r(0,1,24,14,'#c9304a');r(1,2,22,1
 
 /* things you can only make here */
 GEAR.push(
- {s:'weapon',n:'Plunger launcher',d:'Fires plungers. They come back. Nobody has asked how.',i:'launcher',q:3,f:99,dmg:20,rate:.3,shot:1,kb:170,leech:1,sk:'plunge'},
- {s:'weapon',n:'The Door Bat',d:'A garage door on a stick. You have become what you install.',i:'doorbat',q:3,f:99,dmg:36,rate:.56,reach:34,kb:420},
- {s:'weapon',n:'Grinder on a pole',d:'All the danger of a grinder, from a polite distance.',i:'longgrind',q:3,f:99,dmg:11,rate:.15,reach:30,kb:50},
+ {s:'weapon',n:'Plunger launcher',d:'Fires plungers. They come back. Nobody has asked how. Gets stronger each floor, up to floor 4.',i:'launcher',q:3,f:99,dmg:20,rate:.3,shot:1,kb:90,leech:1,sk:'plunge'},
+ {s:'weapon',n:'The Door Bat',d:'A garage door on a stick. You have become what you install. Gets stronger each floor, up to floor 4.',i:'doorbat',q:3,f:99,dmg:36,rate:.56,reach:34,kb:420},
+ {s:'weapon',n:'Grinder on a pole',d:'All the danger of a grinder, from a polite distance. Gets stronger each floor, up to floor 4.',i:'longgrind',q:3,f:99,dmg:11,rate:.15,reach:30,kb:50},
  {s:'trinket',n:'Goat remote',d:'It has one button. The goat says it does nothing. The goat is lying.',i:'goatr',q:3,f:99,goat:.6,crit:.1,dash:.2});
 for(const g of GEAR)if(g.f===99&&g.s==='weapon')ART['h_'+g.i]=heldPic(g.i);
 POCKET.goatr=(r,d,x,y)=>{r(x,y-1,3,5,'#3a3448');r(x-1,y-3,1,2,'#c8a86a');r(x+3,y-3,1,2,'#c8a86a');r(x+1,y+1,1,1,'#ff5470')};
@@ -41,7 +41,10 @@ const MOD={
  spring:{n:'Garage spring',d:'Shoves twice as far and sometimes stuns'},
  bell:{n:'Goat bell',d:'Every hit brings the goat back sooner'}},MODCOST=10,upOf=i=>(p.up||{})[i]|0,modOf=i=>(p.mods||{})[i];
 const made={};
-function GE(i,l=upOf(i),m=modOf(i)){const g=GEAR[i];if(!g||!l&&!m)return g;const key=i+'.'+l+'.'+(m||'');if(made[key])return made[key];const o={...g,n:g.n+(l?` +${l}`:''),mod:m,lv:l};
+/* homemade weapons can be built early, so they start modest and get stronger each floor until the fourth */
+const homeF=g=>g&&g.f===99&&g.s==='weapon'?clamp(typeof G!=='undefined'&&G&&G.floor||1,1,4):0;
+function GE(i,l=upOf(i),m=modOf(i)){let g=GEAR[i];const hf=homeF(g);if(!g||!l&&!m&&!hf)return g;const key=i+'.'+l+'.'+(m||'')+'.'+hf;if(made[key])return made[key];
+  if(hf)g={...g,dmg:Math.round(g.dmg*(1+.28*(hf-1))/1.56*2)/2};const o={...g,n:g.n+(l?` +${l}`:''),mod:m,lv:l};
   if(l){if(g.s==='weapon')o.dmg=Math.round(g.dmg*(1+.12*l)*10)/10;else{for(const k of['hp','dmg','reach','sp','glow'])if(g[k])o[k]=Math.ceil(g[k]*(1+.2*l));for(const k of['rate','crit','view','goat','dash'])if(g[k])o[k]=Math.round(g[k]*(1+.2*l)*1000)/1000;if(g.def)o.def=g.def+Math.ceil(l*g.def*.3);o.hp=(o.hp||0)+6*l}}
   if(m==='nails')o.crit=(g.crit||0)+.15;if(m==='spring')o.kb=g.kb*2;return made[key]=o}
 /* the part you bolted on shows in the corner of the picture, and as a coloured bit on the one in his hand */

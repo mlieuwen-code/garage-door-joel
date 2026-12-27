@@ -45,6 +45,9 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `ending.js` | The lift ride, the red handle, the ending, the credits and Callbacks |
 | `ammo.js` | Shots and refills for weapons that shoot, and save codes |
 | `balance.js` | Targets that keep weapons and gear fair for their floor and rarity |
+| `rooms.js` | Bigger maps, puzzle rooms and side jobs |
+| `trade.js` | The garage door puzzles: hang it, balance it, line up the safety eyes |
+| `dustin.js` | Dustin's part of the story |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

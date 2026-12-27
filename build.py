@@ -2,7 +2,7 @@
 import base64
 b=lambda p:base64.b64encode(open('src/fonts/'+p,'rb').read()).decode()
 s=open('src/page.html').read()
-js='\n'.join(open('src/'+x).read() for x in['art.js','wear.js','sound.js','words.js','game.js','floors.js','ui.js','buzz.js','story.js','art2.js','words2.js','mall.js','office.js','studio.js','icons.js','classes.js','subs.js','death.js','books.js','cards.js','papers.js','report.js','bench.js','works.js','ending.js','ammo.js','balance.js','go.js'])
+js='\n'.join(open('src/'+x).read() for x in['art.js','wear.js','sound.js','words.js','game.js','floors.js','ui.js','buzz.js','story.js','art2.js','words2.js','mall.js','office.js','studio.js','icons.js','classes.js','subs.js','death.js','books.js','cards.js','papers.js','report.js','bench.js','works.js','ending.js','ammo.js','balance.js','rooms.js','trade.js','dustin.js','go.js'])
 # small pictures on the buttons
 js=js.replace("mute(!!store.get('mute'))","for(const[i,n,w]of[['atk','b_bar',54],['roll','i_roll',34],['goatb','goat0',44],['pot','b_potion',36],['cic','coin',18],['bxi','box0',22]])$(i).insertAdjacentHTML('afterbegin',img(n,w));mute(!!store.get('mute'))")
 for k,v in{'@SILK@':b('silkscreen-latin-400-normal.woff2'),'@SILKB@':b('silkscreen-latin-700-normal.woff2'),'@PIX@':b('vt323-latin-400-normal.woff2'),'@JS@':"{\n"+js+"\n}"}.items():s=s.replace(k,v)
