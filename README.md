@@ -43,6 +43,8 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `bench.js` | The workbench, scrap, weapon parts, blueprints, writing your own spell and the practice range |
 | `works.js` | Floor 8 (the Warehouse), floor 23 (the Master Opener) and the Chairman |
 | `ending.js` | The lift ride, the red handle, the ending, the credits and Callbacks |
+| `ammo.js` | Shots and refills for weapons that shoot, and save codes |
+| `balance.js` | Targets that keep weapons and gear fair for their floor and rarity |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

@@ -1,8 +1,8 @@
 /* ---------- floor eight: the Warehouse, where the free openers are posted from. and floor twenty-three, right at the bottom ---------- */
-THEMES.push({card:['Floor 8','The Warehouse'],tune:'works',bg:'#0f1016',dark:.36,lamp:135,time:960,big:1,haz:'press',hazd:9,bag:['parcel','parcel','scan','taper','parcel'],late:['lifter','picker','lifter','taper'],key:'linda',boss:'sameday',
+THEMES.push({card:['Floor 8','The Warehouse'],tune:'works',bg:'#0f1016',dark:.36,lamp:135,time:570,big:1,haz:'press',hazd:9,bag:['parcel','parcel','scan','taper','parcel'],late:['lifter','picker','lifter','taper'],key:'linda',boss:'sameday',
  lockT:'The freight lift needs a signed delivery slip. Linda in Dispatch signs them. Linda has a forklift and a bad knee.',keyT:'A signed delivery slip! It says you are fragile. It says to throw you anyway.',
  sk:{start:['#6b6f78','#72767f','#5c6069','#4f7a9a'],fight:['#6b6f78','#72767f','#5c6069','#4f7a9a'],loot:['#66756c','#6d7d73','#57655d','#4f8a6a'],safe:['#8a5a3c','#966544','#734a30','#3f7a72'],key:['#7a7060','#827867','#696052','#c79a2a'],boss:['#5a5f6e','#626878','#4c505d','#c4551c']}},
- {card:['Floor 23','The Master Opener'],tune:'finale',bg:'#120608',dark:.5,lamp:135,time:900,big:1,haz:'cog',hazd:9,bag:['holder','guard','holder','rat','chef'],late:['guard','stunt','lifter','alien'],key:'linda',boss:'chairman',
+ {card:['Floor 23','The Master Opener'],tune:'finale',bg:'#120608',dark:.5,lamp:135,time:390,big:1,haz:'cog',hazd:9,bag:['holder','guard','holder','rat','chef'],late:['guard','stunt','lifter','alien'],key:'linda',boss:'chairman',
  lockT:'He is in there.',keyT:'',
  sk:{start:['#4a3634','#523d3a','#3d2c2b','#7a3a2a'],fight:['#4a3634','#523d3a','#3d2c2b','#7a3a2a'],loot:['#4a3634','#523d3a','#3d2c2b','#7a3a2a'],safe:['#8a5a3c','#966544','#734a30','#3f7a72'],key:['#4a3634','#523d3a','#3d2c2b','#7a3a2a'],boss:['#3a2a3a','#443244','#2e202f','#a87a2c']}});
 const fname=n=>n===9?23:n,LAST=9;

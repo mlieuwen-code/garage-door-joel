@@ -1,5 +1,5 @@
 /* ---------- floor seven: the Studio, where the show is filmed ---------- */
-THEMES.push({card:['Floor 7','The Studio'],tune:'show',bg:'#0a0812',dark:.42,lamp:135,time:960,big:1,haz:'pyro',hazd:9,bag:['boom','boom','dolly','fan'],late:['stunt','fan','dolly'],key:'director',boss:'chet',
+THEMES.push({card:['Floor 7','The Studio'],tune:'show',bg:'#0a0812',dark:.42,lamp:135,time:570,big:1,haz:'pyro',hazd:9,bag:['boom','boom','dolly','fan'],late:['stunt','fan','dolly'],key:'director',boss:'chet',
  lockT:'The main stage is closed. You need a backstage pass. The Director wears it. He also wears a beret. Hit him near the beret.',keyT:'A backstage pass! Access all areas! It has a little photo of me on it. No it does not. I drew one.',
  sk:{start:['#3a3446','#403a4d','#302b3b','#7a2440'],fight:['#3a3446','#403a4d','#302b3b','#7a2440'],loot:['#4a3a5a','#524164','#3c2f4a','#7a2440'],safe:['#8a5a3c','#966544','#734a30','#3f7a72'],key:['#3a3446','#403a4d','#302b3b','#24507a'],boss:['#5a2a7a','#653188','#48205f','#c9973a']}});
 /* the sets: floor colours, who works there, what Brenda says when you walk on */

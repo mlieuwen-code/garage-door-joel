@@ -1,5 +1,5 @@
 /* ---------- floor five: the Neverending Mall ---------- */
-THEMES.push({card:['Floor 5','The Neverending Mall'],tune:'mall',bg:'#1a1028',dark:.26,lamp:150,time:900,big:1,haz:'perfume',hazd:9,bag:['manni','manni','cart','pbag','pbag'],late:['sampler','sampler','cart','pony'],key:'randy',boss:'sale',
+THEMES.push({card:['Floor 5','The Neverending Mall'],tune:'mall',bg:'#1a1028',dark:.26,lamp:150,time:510,big:1,haz:'perfume',hazd:9,bag:['manni','manni','cart','pbag','pbag'],late:['sampler','sampler','cart','pony'],key:'randy',boss:'sale',
  lockT:'The doors open at nine. It has been five to nine for eleven years. Officer Randy has the early access pass.',keyT:'An early access pass! The big red doors on your map are open to you. There is already a queue. The queue is alive.',
  sk:{start:['#e6d8e4','#dccbdb','#c9b4c9','#6a4a86'],fight:['#e6dde8','#dad0e0','#c5b8cf','#6a4a86'],loot:['#dce6e0','#d0dcd6','#b8c9c0','#3f7a86'],safe:['#8a5a3c','#966544','#734a30','#3f7a72'],key:['#d9dce8','#ccd0e0','#b3b8cf','#3a4a7a'],boss:['#c93a56','#bd324e','#9c2440','#e9e2d0']}});
 Object.assign(BOSS,{

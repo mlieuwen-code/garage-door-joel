@@ -11,12 +11,12 @@ const CURSE={
  strike:{n:'Goat strike',d:'The goat takes twice as long to come back',i:'hay'},
  power:{n:'Power cut',d:'A third less mana',i:'sp_wizard',ok:()=>p.cls},
  shame:{n:'Cone of shame',d:'You wear the vet\'s cone. Your real hat does nothing',i:'cone',ok:()=>p.gear.hat>=0},
- late:{n:'Late fee',d:'Two minutes off the clock, right now',i:'clock',ok:()=>G.time>300,now:()=>{G.time-=120}},
+ late:{n:'Late fee',d:'Two minutes off the clock, right now',i:'clock',ok:()=>G.time>240,now:()=>{G.time-=120}},
  repo:{n:'Repossession',d:()=>`Brenda takes your ${TIER[G.boxes[0]].toLowerCase()} box`,i:'box',ok:()=>G.boxes.length,now:()=>{G.boxes.shift()}}};
 const cursed=k=>!!(G&&G.curse&&G.curse.includes(k));
 const lasting=()=>(G.curse||[]).filter(k=>CURSE[k]&&!CURSE[k].now);
 function die(why){SFX.dead();buzz('dead');mode='dead';play('');poof(p.x,p.y-6,'#ff5470',30,120);shake=8;G.deaths++;G.fd=(G.fd|0)+1;const first=!G.cites.includes('die'),m=roomAt(p.x,p.y),old=G.grave?.v|0,v=p.coin;
-  G.grave=v>0&&m?{x:p.x,y:p.y,v}:null;p.coin=0;const Q=pickCurses();G.curseQ=Q;G.time=why==='time'?300:Math.max(G.time,120);store.set('run',{G,p});
+  G.grave=v>0&&m?{x:p.x,y:p.y,v}:null;p.coin=0;const Q=pickCurses();G.curseQ=Q;G.time=why==='time'?240:Math.max(G.time,120);store.set('run',{G,p});
   setTimeout(()=>{panel(`<h2>${why==='time'?'The floor collapsed':'You died'}</h2><p class="brenda">${why==='time'?'You are now between floors. You are the insulation.':pick(['That was avoidable. I have it from six angles.','Dead. On camera. In THAT hat.','He\'s down! Please hold while I pretend not to be upset.','Contestant down! His van is still running, you know.'])}</p>
    ${v?`<div class="cls lost">${img('sack',44)}<span><b>You dropped ${v} coin${v===1?'':'s'}</b><small>They're where you fell. Get back there and pick them up. Die again first and they're gone.</small></span></div>`:''}${old?`<p class="hint">The ${old} coins you dropped last time are gone. The rats say thank you.</p>`:''}
    <h3>Pick your punishment</h3><div class="list">${Q.map(k=>`<button data-c="${k}">${k==='repo'?img('box'+G.boxes[0],44):img('b_'+CURSE[k].i,44)}<span><b>${CURSE[k].n}</b><small>${typeof CURSE[k].d==='function'?CURSE[k].d():CURSE[k].d}${CURSE[k].now?'':', until the next floor'}</small></span></button>`).join('')||'<p class="hint">You already have all of them. Brenda is impressed. Off you go.</p>'}</div>${Q.length?'':'<button id="again" class="go">Get back up</button>'}<p class="hint">You wake up ${G.safe?'in the safe room':'where you came in'}.</p><button id="quitrun">Give up this run</button>`);

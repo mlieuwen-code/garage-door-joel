@@ -48,7 +48,7 @@ const READ={
   if(!T.length)return drops.length?undefined:'NOTHING TO PULL';fx.push({k:'magnet',x,y,t:0,l:.75,step(f,dt){for(const e of live())if(!e.boss&&Math.hypot(e.x-f.x,e.y-f.y)<230){const q=Math.hypot(f.x-e.x,f.y-e.y)||1,v=Math.min(q,260*dt);e.stun=Math.max(e.stun||0,.15);if(q>7)move(e,(f.x-e.x)/q*v,(f.y-e.y)/q*v)}if(f.t>.62&&!f.hit){f.hit=1;blast(f.x,f.y,46,1.1*m)}}})}};
 function quackStep(e,dt){e.t+=dt;e.f+=dt;e.flash=Math.max(0,e.flash-dt);if(!(e.qt>0)){e.qt=.6+R();e.qa=R()*6.3}e.qt-=dt;e.vx*=.86;e.vy*=.86;move(e,(Math.cos(e.qa)*26+e.vx)*dt,(Math.sin(e.qa)*26+e.vy)*dt);e.face=Math.cos(e.qa)<0?-1:1}
 /* ---- drawing ---- */
-function drawBooks(){drawOwn();for(const f of fx){const x=Math.round(f.x),y=Math.round(f.y),k=f.t/f.l;
+function drawBooks(){drawOwn();drawAmmo();for(const f of fx){const x=Math.round(f.x),y=Math.round(f.y),k=f.t/f.l;
   if(f.k==='orbit')for(let i=0;i<3;i++){const a=f.t*5+i*2.094;X.save();X.translate(Math.round(x+Math.cos(a)*34),Math.round(y+Math.sin(a)*28));X.rotate(f.t*12);X.globalAlpha=k>.88&&(tm*12|0)%2?.3:1;X.drawImage(ART.i_wrench,-7,-7,14,14);X.restore()}
   if(f.k==='magnet'){X.strokeStyle='#ff8a9a';X.globalAlpha=.7;X.lineWidth=2;for(let i=0;i<3;i++){const r=((1-(f.t*2.2+i/3)%1)*80);X.beginPath();X.ellipse(x,y,Math.max(1,r),Math.max(1,r*.8),0,0,6.3);X.stroke()}X.globalAlpha=1}}
  if(stopT>0){X.fillStyle='#6f9aff26';X.fillRect(cam.x-20,cam.y-20,VW+40,VH+40);for(const e of ents)if(held3(e)&&!e.dead){X.fillStyle='#fff';X.fillRect(Math.round(e.x)-1,Math.round(e.y-(e.boss?38:20)),1,5);X.fillRect(Math.round(e.x)+1,Math.round(e.y-(e.boss?38:20)),1,5)}}}

@@ -13,7 +13,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('condemned-'+k))}
 /* ---- the stats Joel ends up with once gear and perks are added ---- */
 const gear=s=>s==='hat'&&cursed('shame')?SHAME:p.gear[s]>=0?GE(p.gear[s]):null;
 function stat(k){let v=p.k[k]||0;for(const s of['weapon','hat','boots','trinket']){const g=gear(s);if(g&&g[k]!==undefined&&!(s==='weapon'&&['dmg','rate','reach'].includes(k)))v+=g[k]}return v}
-const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6)*(cursed('weak')?.8:1)),wpn=()=>gear('weapon')||GEAR[0],dmgOf=()=>(wpn().dmg*(1+Math.min(12,TF()-1)*.12)+stat('dmg')+(p.lv-1)*1.2)*(cursed('soft')?.8:1),rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
+const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6)*(cursed('weak')?.8:1)),wpn=()=>gear('weapon')||GEAR[0],/* bonuses count for more on slow weapons and less on quick ones, so neither runs away with it */heft=w=>clamp(w.rate/.36,.3,1.7),dmgOf=()=>(wpn().dmg*(1+Math.min(12,TF()-1)*.12)+(stat('dmg')+(p.lv-1)*1.2)*heft(wpn()))*(cursed('soft')?.8:1),rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
 
 /* ---- building a floor: twelve rooms in a tree, plus one shortcut ---- */
 const EXIT=()=>({3:'Look at the door',8:'Take the lift',9:'Pull the handle'})[G.floor]||'Take the stairs';
@@ -117,10 +117,10 @@ function checkpoint(){if(range)return;if(roomAt(p.x,p.y)?.type==='safe'&&!lockdo
 /* ---- walking, rolling, swinging ---- */
 const inp={x:0,y:0,atk:false,roll:false,goat:false,pot:false,mag:false,bk:false};
 function near(x,y,r,f){let b=null,d=r;for(const e of ents)if(!e.dead&&e.wait<=0&&(!f||f(e))){const q=Math.hypot(e.x-x,e.y-y)-(e.w-5);if(q<d){d=q;b=e}}return b}
-function doAttack(){const w=wpn(),reach=(w.reach||0)+stat('reach')*(w.shot?0:1);const t=near(p.x,p.y,w.shot?130:reach+30);if(t)p.dir=Math.atan2(t.y-4-p.y,t.x-p.x);p.cd=rateOf();p.sw=.16;p.swd=p.dir;
+function doAttack(){const w0=wpn(),dry=w0.shot&&p.rl>0,w=dry?{...w0,shot:0,reach:16,kb:140}:w0;p.dry=dry;const reach=(w.reach||0)+stat('reach')*(w.shot?0:1);const t=near(p.x,p.y,w.shot?130:reach+30);if(t)p.dir=Math.atan2(t.y-4-p.y,t.x-p.x);p.cd=dry?.42:rateOf();p.sw=.16;p.swd=p.dir;
   const c=Math.cos(p.dir),s=Math.sin(p.dir);p.look=Math.abs(c)>Math.abs(s)?'s':s>0?'d':'u';if(Math.abs(c)>.1)p.flip=c<0;
-  if(w.shot){SFX.shot();buzz('shot');shots.push({x:p.x+c*9,y:p.y-4+s*9,vx:c*210,vy:s*210,l:.7,mine:1,d:dmgOf(),pierce:w.pierce,hit:[],k:w.sk||(w.pierce?'plasma':'nail')});p.kx-=c*25;p.ky-=s*25;return}
-  SFX.swing();buzz('swing');for(const e of ents){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)-(e.w-4);let da=Math.atan2(dy,dx)-p.dir;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));if(d<reach+6&&(da<1.25||d<8)){hurt(e,dmgOf(),Math.atan2(dy,dx),w.kb,'me');if(w.zap&&!p.zapped){p.zapped=1;const o=ents.filter(o=>o!==e&&!o.dead&&o.wait<=0&&dist(o,e)<75).slice(0,3);for(const t of o){hurt(t,dmgOf()*.6,Math.atan2(t.y-e.y,t.x-e.x),60,'me');for(let i=0;i<7;i++)bits.push({x:e.x+(t.x-e.x)*i/7+(R()-.5)*6,y:e.y-5+(t.y-e.y)*i/7+(R()-.5)*6,vx:0,vy:0,t:.2,c:'#9fe8ff',z:2})}}}}p.zapped=0;
+  if(w.shot){spend(w);SFX.shot();buzz('shot');shots.push({x:p.x+c*9,y:p.y-4+s*9,vx:c*210,vy:s*210,l:.7,mine:1,d:dmgOf(),pierce:w.pierce,hit:[],k:w.sk||(w.pierce?'plasma':'nail')});p.kx-=c*25;p.ky-=s*25;return}
+  SFX.swing();buzz('swing');for(const e of ents){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)-(e.w-4);let da=Math.atan2(dy,dx)-p.dir;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));if(d<reach+6&&(da<1.25||d<8)){hurt(e,dmgOf()*(dry?.6:1),Math.atan2(dy,dx),w.kb,'me');if(w.zap&&!p.zapped){p.zapped=1;const o=ents.filter(o=>o!==e&&!o.dead&&o.wait<=0&&dist(o,e)<75).slice(0,3);for(const t of o){hurt(t,dmgOf()*.3,Math.atan2(t.y-e.y,t.x-e.x),60,'me');for(let i=0;i<7;i++)bits.push({x:e.x+(t.x-e.x)*i/7+(R()-.5)*6,y:e.y-5+(t.y-e.y)*i/7+(R()-.5)*6,vx:0,vy:0,t:.2,c:'#9fe8ff',z:2})}}}}p.zapped=0;
   for(const q of[...props])if(q.k==='crate'||q.k==='gift'||q.k==='server'){const dx=q.x-p.x,dy=q.y-p.y;let da=Math.atan2(dy,dx)-p.dir;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));if(Math.hypot(dx,dy)<reach+9&&da<1.4)smash(q)}
   for(const b of shots)if(!b.mine&&Math.hypot(b.x-p.x,b.y-p.y)<reach+5){b.l=0;poof(b.x,b.y,'#fff',3)}}
 function smash(q){if(!props.includes(q))return;if(q.k==='server'){hitServer(q);return}props.splice(props.indexOf(q),1);if(q.id)G.broke.push(q.id);SFX.smash();buzz('hit');poof(q.x,q.y,'#c0844a',14,80);
@@ -134,10 +134,10 @@ function update(dt){tm+=dt;const m=roomAt(p.x,p.y);
   /* the collapse clock stops in safe rooms */
   else if((m?.type!=='safe'||lockdown())&&!G.won){const a=G.time;G.time-=dt;if(a>180&&G.time<=180)bark(BARK.t180[0]);if(a>60&&G.time<=60){bark(BARK.t60[0]);shake=6}if(G.time<20&&Math.ceil(a)!==Math.ceil(G.time)){SFX.tick();shake=2}rush=G.time<60?1.18:1;if(G.time<=0){G.time=0;die('time');return}}
   for(const k of['cd','inv','flash','sw','rcd','gcd'])p[k]=Math.max(0,(p[k]||0)-dt);
-  const mv=Math.hypot(inp.x,inp.y),sp=speed();let vx=0,vy=0;const wet=at(p.x,p.y+4)===5&&p.roll<=0;if(wet&&mv>.2&&R()<.25)bits.push({x:p.x+(R()-.5)*10,y:p.y+7,vx:(R()-.5)*30,vy:-26,t:.3,c:'#9fe0e0',z:2});
+  ammoStep(dt);const mv=Math.hypot(inp.x,inp.y),sp=speed();let vx=0,vy=0;const wet=at(p.x,p.y+4)===5&&p.roll<=0;if(wet&&mv>.2&&R()<.25)bits.push({x:p.x+(R()-.5)*10,y:p.y+7,vx:(R()-.5)*30,vy:-26,t:.3,c:'#9fe0e0',z:2});
   if(p.roll>0){p.roll-=dt;vx=Math.cos(p.rd)*sp*2.5;vy=Math.sin(p.rd)*sp*2.5;if(R()<.5)bits.push({x:p.x,y:p.y+6,vx:0,vy:-8,t:.3,c:'#cbbfa2',z:2})}
   else{if(mv>.18){const q=Math.min(1,mv)*(wet&&!stat('dry')?.6:1);vx=inp.x/mv*sp*q;vy=inp.y/mv*sp*q;if(p.sw<=0){p.dir=Math.atan2(inp.y,inp.x);p.look=Math.abs(vx)>Math.abs(vy)*1.1?'s':vy>0?'d':'u';if(Math.abs(vx)>4)p.flip=vx<0}p.walk+=dt*q;still=0}else{still+=dt;p.walk=0}
-    if(p.sw>0&&!wpn().shot){vx*=.55;vy*=.55}
+    if(p.sw>0&&(!wpn().shot||p.dry)){vx*=.55;vy*=.55}
     if(inp.roll&&p.rcd<=0){inp.roll=false;p.roll=.26;p.rcd=.75/(1+stat('dash'));p.inv=Math.max(p.inv,.34);p.rd=mv>.18?Math.atan2(inp.y,inp.x):p.dir;SFX.roll();G.rolls++;if(G.rolls===30)cite('roll')}}
   if(p.roll<=0&&!stat('grip'))ride(p,dt);p.kx*=.86;p.ky*=.86;const o={x:p.x,y:p.y,w:5,h:4};walker=o;moveP((vx+p.kx)*dt,(vy+p.ky)*dt);
   if(still>20&&!training()&&!m?.type.startsWith('safe')&&lock<0){still=-60;bark(BARK.idle[R()*2|0]);cite('idle')}
@@ -229,6 +229,6 @@ function draw(dt){const m=roomAt(p.x,p.y)||rooms[cur],touch=document.body.classL
   const q=mode==='play'&&act();if(q){X.fillStyle='#ffe66b';const y=q.y-(q.k==='vend'?30:q.k==='stairs'?22:20)+Math.sin(tm*6)*2|0;X.fillRect(q.x-3|0,y,7,2);X.fillRect(q.x-2|0,y+2,5,2);X.fillRect(q.x-1|0,y+4,3,2);X.fillRect(q.x|0,y+6,1,1)}
   $('atk').dataset.t=q?q.talk:'';
   if(p.hp<maxHp()*.28&&mode==='play'){X.setTransform(1,0,0,1,0,0);X.strokeStyle=`rgba(255,40,70,${.25+.2*Math.sin(tm*6)})`;X.lineWidth=10;X.strokeRect(0,0,VW,VH)}}
-function weapon(){const w=wpn(),c=Math.cos(p.dir),s=Math.sin(p.dir),x=p.x,y=p.y-1;if(p.sw>0){const k=1-p.sw/.16;if(w.shot){X.save();X.translate(Math.round(x+c*9),Math.round(y+s*7));if(c<0)X.scale(-1,1);X.rotate(c<0?Math.PI-p.swd:p.swd);X.drawImage(heldOf(w),-6,-8);X.restore();return}
+function weapon(){const w=p.dry?{...wpn(),shot:0}:wpn(),c=Math.cos(p.dir),s=Math.sin(p.dir),x=p.x,y=p.y-1;if(p.sw>0){const k=1-p.sw/.16;if(w.shot){X.save();X.translate(Math.round(x+c*9),Math.round(y+s*7));if(c<0)X.scale(-1,1);X.rotate(c<0?Math.PI-p.swd:p.swd);X.drawImage(heldOf(w),-6,-8);X.restore();return}
     const reach=w.reach+stat('reach'),a=p.swd-1.3+k*2.6;X.strokeStyle='#fff';X.globalAlpha=.55*(1-k*.6);X.lineWidth=4;X.beginPath();X.arc(x,y,reach,p.swd-1.3,a);X.stroke();X.globalAlpha=.3;X.lineWidth=9;X.beginPath();X.arc(x,y,reach-5,Math.max(p.swd-1.3,a-.9),a);X.stroke();X.globalAlpha=1;X.save();X.translate(Math.round(x+Math.cos(a)*(reach-9)),Math.round(y+Math.sin(a)*(reach-9)));X.rotate(a+.785);X.drawImage(heldOf(w),-8,-8);X.restore()}
   else{const f=p.look==='s'?(p.flip?-5:5):p.look==='u'?-6:7;X.save();X.translate(Math.round(x+f),Math.round(y+3));if(f<0)X.scale(-1,1);X.drawImage(heldOf(w),-5,-11);X.restore()}}

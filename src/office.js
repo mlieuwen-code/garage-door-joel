@@ -1,5 +1,5 @@
 /* ---------- floor six: Head Office, where K.E.V.I.N. has switched Brenda off ---------- */
-THEMES.push({card:['Floor 6','Head Office'],tune:'office',bg:'#aeb8c4',dark:.05,lamp:150,time:960,big:1,haz:'shock',hazd:9,bag:['intern','intern','drone','clerk','chair'],late:['clerk','printer','printer','shred','chair'],key:'hr',boss:'kevin',
+THEMES.push({card:['Floor 6','Head Office'],tune:'office',bg:'#aeb8c4',dark:.05,lamp:150,time:570,big:1,haz:'shock',hazd:9,bag:['intern','intern','drone','clerk','chair'],late:['clerk','printer','printer','shred','chair'],key:'hr',boss:'kevin',
  lockT:'This door is for staff. Staff have a pass. Janet in HR issues the passes. Janet does not issue passes.',keyT:'You are holding a staff pass. That is not normal. Please put it down.',
  sk:{start:['#c3ccd8','#bbc5d2','#a9b4c3','#dfe5ec'],fight:['#c3ccd8','#bbc5d2','#a9b4c3','#dfe5ec'],loot:['#c9d6d0','#c0cec7','#aebdb6','#dfe5ec'],safe:['#8a5a3c','#966544','#734a30','#3f7a72'],key:['#d8cbd6','#cfc1cd','#bcaebb','#e8dfe8'],boss:['#eef2f6','#e3e9ef','#cfd7e0','#f7f9fb']}});
 /* until three of his servers are smashed: no citations, no safe room, no Brenda */
