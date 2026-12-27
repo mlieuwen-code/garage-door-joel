@@ -53,6 +53,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `deeptalk.js` | Story, side jobs, memos and two puzzles for floors 9 to 13 |
 | `perks.js` | The level page: perks picked, totals and where boosts came from |
 | `harder.js` | Makes each puzzle harder every time it comes back |
+| `chaos.js` | Breakable scenery, stupid things to touch, showing off and presents from the audience |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

@@ -30,7 +30,7 @@ function sureSub(k){const c=SUB[k];panel(`<h2>${c.n}</h2><div class="clsbig">${i
 
 /* ---- the tricks ---- */
 const live=()=>ents.filter(e=>!e.dead&&e.wait<=0);
-function blast(x,y,r,m,by='spell'){SFX.boom();shake=Math.max(shake,4);fx.push({k:'ring',x,y,r,t:0,l:.28});poof(x,y,'#ff9a3c',12,110);for(const e of hits(x,y,r*.8)){daze(e,.4);hurt(e,power()*m,Math.atan2(e.y-y,e.x-x),200,by)}for(const q of[...props])if(q.k==='crate'&&Math.hypot(q.x-x,q.y-y)<r*.7)smash(q)}
+function blast(x,y,r,m,by='spell'){SFX.boom();shake=Math.max(shake,4);fx.push({k:'ring',x,y,r,t:0,l:.28});poof(x,y,'#ff9a3c',12,110);for(const e of hits(x,y,r*.8)){daze(e,.4);hurt(e,power()*m,Math.atan2(e.y-y,e.x-x),200,by)}for(const q of[...props])if((q.k==='crate'||q.k==='tank')&&Math.hypot(q.x-x,q.y-y)<r*.7)smash(q);for(const b of[...blocks])if(Math.hypot((b.x+b.w/2)*T-x,(b.y+b.h/2)*T-y)<r+8)knock(b,2)}
 function bolt(a,e,m){fx.push({k:'zap',x:a.x,y:a.y-8,x2:e.x,y2:e.y-4,t:0,l:.2});hurt(e,power()*m,Math.atan2(e.y-a.y,e.x-a.x),40,'spell');daze(e,.5)}
 function dropDoor(e,t,again,m){fx.push({k:'door',e,x:e.x,y:e.y,t,l:.95,again,step(f){if(f.t<.42&&!f.e.dead){f.x=f.e.x;f.y=f.e.y}if(f.t>=.42&&!f.hit){f.hit=1;SFX.boom();shake=Math.max(shake,5);poof(f.x,f.y+4,'#cbbfa2',8,70);for(const o of hits(f.x,f.y,16)){daze(o,.8);hurt(o,power()*m*(o===f.e?1:.5),R()*6,60,'spell')}}
     if(f.again>0&&f.t>=.72){f.again--;f.t=.12;f.hit=0;if(f.e.dead){const n=live().filter(o=>Math.hypot(o.x-f.x,o.y-f.y)<90)[0];if(n)f.e=n}}}})}

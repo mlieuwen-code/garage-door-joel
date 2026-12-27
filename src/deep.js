@@ -36,7 +36,7 @@ Object.assign(KIND,{
  shade:{hp:34,sp:50,dmg:11,xp:14,c:4,w:5,h:4,ai:'lurk'},keyring:{hp:22,sp:54,dmg:10,xp:12,c:4,w:5,h:5,fly:1,ai:'wobble'},rollup:{hp:46,sp:38,dmg:12,xp:15,c:6,w:7,h:5,ai:'shell'},oldbulb:{hp:28,sp:30,dmg:10,xp:13,c:5,w:5,h:5,ai:'shoot',shot:'fire'},casefile:{hp:42,sp:44,dmg:12,xp:14,c:7,w:7,h:5,ai:'leap'},
  nigel:{hp:520,sp:34,dmg:13,xp:170,c:65,w:10,h:9,boss:1},carryon:{hp:1400,sp:38,dmg:14,xp:360,c:210,w:16,h:11,boss:1},corky:{hp:540,sp:38,dmg:13,xp:180,c:70,w:11,h:9,boss:1},castle:{hp:1450,sp:26,dmg:15,xp:380,c:220,w:20,h:12,boss:1},
  gerald:{hp:540,sp:52,dmg:14,xp:190,c:75,w:9,h:8,boss:1},bigduck:{hp:1900,sp:30,dmg:15,xp:400,c:230,w:18,h:12,boss:1},fitz:{hp:560,sp:42,dmg:13,xp:200,c:80,w:10,h:9,boss:1},gravy:{hp:2100,sp:40,dmg:15,xp:420,c:240,w:18,h:11,boss:1},
- caretaker:{hp:580,sp:32,dmg:14,xp:210,c:85,w:10,h:9,boss:1},nobody:{hp:2300,sp:40,dmg:15,xp:450,c:250,w:12,h:10,boss:1}});
+ caretaker:{hp:580,sp:32,dmg:14,xp:210,c:85,w:10,h:9,boss:1},nobody:{hp:2050,sp:40,dmg:15,xp:450,c:250,w:12,h:10,boss:1}});
 for(const t of THEMES.slice(8,13))for(const k of new Set([...t.bag,...t.late,t.key,t.boss]))if(k!=='duck')KIND[k].xp=Math.round(KIND[k].xp*1.7);
 /* a camera flash: stand in front of it and it stings. a coloured fan of light, all at once */
 AI.flash=(e,dt,c)=>{const w=c.d<54?-1:c.d>84?1:0;c.mx=c.dx/c.d*e.sp*w;c.my=c.dy/c.d*e.sp*w;if(e.t>2){e.st='aim';c.mx=c.my=0;if(e.t>2.55){e.t=R()*.5;e.st='';for(const s of[-.45,-.22,0,.22,.45])fire(e,c.a+s,170,e.dmg,{k:'flash',l:.55});blip(1800,.08,2400,'square',.08)}}};
