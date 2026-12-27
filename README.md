@@ -61,6 +61,10 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `more.js` | Floors 14 to 17: mini bosses, the hotel class change, key parts, doors with several faults |
 | `moreart.js` | Their pictures, rooms, gear and music |
 | `moretalk.js` | Their words and people |
+| `jobs2.js` | Engineer and Nail Slinger classes, and night school |
+| `views.js` | Viewers in millions, and viewer awards |
+| `bagbench.js` | The workbench, from the bag |
+| `doll.js` | Joel at the top of the bag, with his gear, perks and buffs |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
