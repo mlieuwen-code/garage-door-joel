@@ -397,7 +397,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('condemned-'+k))}
 /* ---- the stats Joel ends up with once gear and perks are added ---- */
 const gear=s=>s==='hat'&&cursed('shame')?SHAME:p.gear[s]>=0?GE(p.gear[s]):null;
 function stat(k){let v=p.k[k]||0;for(const s of['weapon','hat','boots','trinket']){const g=gear(s);if(g&&g[k]!==undefined&&!(s==='weapon'&&['dmg','rate','reach'].includes(k)))v+=g[k]}return v}
-const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6)*(cursed('weak')?.8:1)),wpn=()=>gear('weapon')||GEAR[0],/* bonuses count for more on slow weapons and less on quick ones, so neither runs away with it */heft=w=>clamp(w.rate/.36,.3,1.7),dmgOf=()=>(wpn().dmg*(1+Math.min(12,TF()-1)*.12)+(stat('dmg')+(p.lv-1)*1.2)*heft(wpn()))*(cursed('soft')?.8:1),rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
+const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6+Math.max(0,p.lv-13)*8)*(cursed('weak')?.8:1)),wpn=()=>gear('weapon')||GEAR[0],/* bonuses count for more on slow weapons and less on quick ones, so neither runs away with it */heft=w=>clamp(w.rate/.36,.3,1.7),dmgOf=()=>(wpn().dmg*(1+Math.min(12,TF()-1)*.12)+(stat('dmg')+(p.lv-1)*1.2)*heft(wpn()))*(cursed('soft')?.8:1),rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
 
 /* ---- building a floor: twelve rooms in a tree, plus one shortcut ---- */
 const EXIT=()=>({3:'Look at the door',8:'Take the lift',13:'Take the lift',14:'Pull the handle'})[G.floor]||'Take the stairs';
@@ -462,7 +462,7 @@ function move(e,dx,dy){let hit=false;if(dx){if(!blocked(e,e.x+dx,e.y))e.x+=dx;el
 const KIND={dummy:{hp:999,sp:0,dmg:0,xp:0,c:0,w:6,h:5},mould:{hp:27,sp:29,dmg:11,xp:5,c:2,w:5,h:4},rat:{hp:20,sp:48,dmg:10,xp:5,c:2,w:6,h:4},permit:{hp:15,sp:42,dmg:8,xp:4,c:1,w:5,h:5,fly:1},handy:{hp:24,sp:32,dmg:10,xp:7,c:3,w:5,h:5},mimic:{hp:85,sp:54,dmg:17,xp:14,c:12,w:6,h:5},boiler:{hp:400,sp:23,dmg:16,xp:45,c:25,w:12,h:10,boss:1},lord:{hp:980,sp:30,dmg:20,xp:90,c:60,w:11,h:10,boss:1}};
 /* how much harder each floor hits, and how much it takes to put things down */
 /* and she goes a little easier on you each time you die on a floor */
-const PITY=()=>Math.max(.6,1-Math.max(0,(G.fd|0)-2)*.08),TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*([1,1.9,2.9,4.1,5.6,7,8.6,9.8,11][TF()-1]||(TF()<15?11+(TF()-9)*.5:13.5+(TF()-14)*.9)),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*([1,1.4,1.85,2.4,2.8,3.1,3.4,3.6,3.8][TF()-1]||(TF()<15?3.8+(TF()-9)*.1:4.3+(TF()-14)*.2));
+const PITY=()=>Math.max(.6,1-Math.max(0,(G.fd|0)-2)*.08),TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*([1,1.9,2.9,4.1,5.6,7,8.6,9.8,11][TF()-1]||(TF()<15?11+(TF()-9)*.7:14.5+(TF()-14)*.9)),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*([1,1.4,1.85,2.4,2.8,3.1,3.4,3.6,3.8][TF()-1]||(TF()<15?3.8+(TF()-9)*.14:4.5+(TF()-14)*.2));
 function spawn(k,x,y,wait=.7){if(FOES[k]&&!G.met_.includes(k)){G.met_.push(k);radio(FOES[k][1])}const b=KIND[k],f=TOUGH(),e={k,...b,max:b.hp*f,hp:b.hp*f,dmg:Math.round(b.dmg*MEAN()),x,y,vx:0,vy:0,t:R()*2,wait,stun:0,flash:0,a:0,f:0,face:1,st:'',n:0};ents.push(e);poof(x,y,'#fff6dc',8);return e}
 function poof(x,y,c,n=8,s=60){for(let i=0;i<n;i++){const a=R()*6.28,v=s*(.3+R());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.25+R()*.35,c,z:R()<.4?2:1})}}
 const word=(x,y,t,c='#fff')=>texts.push({x,y,t:String(t),c,l:.8});
@@ -765,7 +765,7 @@ function closePanel(){$('panel').hidden=true;mode='play';p.held=true}
 const closer='<button id="close" class="go">Back to the dungeon</button>',onClose=()=>$('close').onclick=()=>{SFX.tap();closePanel();checkpoint()};
 function levelUp(){mode='menu';p.pick--;const o=[...PERKS,...(p.cls?MPERKS:[])].sort(()=>R()-.5).slice(0,3);panel(`<h2>Level ${p.lv-p.pick}</h2><p>Pick one. Brenda is taking notes.</p><div class="cards">${o.map((k,i)=>`<button data-i="${i}"><b>${k[0]}</b><span>${k[1]}</span></button>`).join('')}</div>`);
   $('pin').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{o[b.dataset.i][2](p);SFX.level();closePanel();checkpoint()})}
-const nums=g=>[g.dmg&&g.s==='weapon'?`${g.dmg} damage`:g.dmg&&`+${g.dmg} damage`,g.s==='weapon'&&`${(1/g.rate).toFixed(1)} hits a second`,g.shot&&'Shoots',g.pierce&&'Goes through enemies',g.leech&&'Steals health',g.hp&&`+${g.hp} health`,g.def&&`-${g.def} damage taken`,g.sp&&'Faster feet',g.s==='trinket'&&g.rate&&'Faster attacks',g.s==='trinket'&&g.reach&&'Longer reach',g.crit&&`+${Math.round(g.crit*100)}% critical hits`,g.view&&'More viewers',g.goat&&'Goat recharges faster',g.dash&&'Roll recharges faster',g.zap&&'Jumps to nearby enemies',g.dry&&'Walk through water at full speed',g.glow&&'Lights up the dark',g.grip&&'Escalators can\'t move you'].filter(Boolean).join(', ');
+const nums=g=>[g.dmg&&g.s==='weapon'?`${g.dmg} damage`:g.dmg&&`+${g.dmg} damage`,g.s==='weapon'&&`${(1/g.rate).toFixed(1)} hits a second`,g.shot&&'Shoots',g.pierce&&'Goes through enemies',g.leech&&'Steals health',g.hp&&`+${g.hp} health`,g.def&&`-${g.def} damage taken`,g.sp&&'Faster feet',g.s==='trinket'&&g.rate&&'Faster attacks',g.s==='trinket'&&g.reach&&'Longer reach',g.crit&&`+${Math.round(g.crit*100)}% critical hits`,g.view&&'More viewers',g.goat&&'Goat recharges faster',g.dash&&'Roll recharges faster',g.zap&&'Jumps to nearby enemies',g.dry&&'Walk through water at full speed',g.glow&&'Lights up the dark',g.grip&&'Belts and tipping floors can\'t move you'].filter(Boolean).join(', ');
 function openBoxes(){mode='menu';if(!G.boxes.length){panel(`<h2>No boxes</h2><p>Earn citations and sponsors to get more. Dennis suggests "being interesting".</p>${closer}`);onClose();return}
   const t=G.boxes[0];panel(`<h2>${TIER[t]} box</h2><p>${shopBox?'Fresh out of the machine.':G.boxes.length===1?'Your last one.':G.boxes.length+' to open.'}</p><button id="crack" class="bigbox" aria-label="Open the box">${img('box'+t,150)}</button><p class="hint">Tap the box</p>${!shopBox&&G.boxes.length>1?`<button id="allb" class="go">Open all ${G.boxes.length}</button>`:''}<button id="close">Save ${shopBox?'it':'them'} for later</button>`);if(shopBox)$('close').onclick=()=>{SFX.tap();G.boxes.sort((a,b)=>b-a);checkpoint();shop('It\'s in your bag of boxes. Open it in the safe room.')};else onClose();
   if($('allb'))$('allb').onclick=openAll;
@@ -775,7 +775,7 @@ function openBoxes(){mode='menu';if(!G.boxes.length){panel(`<h2>No boxes</h2><p>
 function rollBox(t){if(!G.cites.includes('box'))G.cites.push('box');const c=[8,18,35,30][t]+(R()*10|0),q=[[.75,.25,0],[.4,.5,.1],[.05,.5,.45],[0,.3,.4]][t],z=R(),rar=z<q[0]?0:z<q[0]+q[1]?1:z<q[0]+q[1]+q[2]?2:3;p.coin+=c;
   const k=bookRoll(t);if(k){const had=lvOf(k);learn(k);return{c,k,had}}
   const pool=GEAR.map((g,i)=>i).filter(i=>i&&GEAR[i].q===rar&&(GEAR[i].f||1)<=TF()&&!p.bag.includes(i));if(!pool.length||t===0&&R()<.35){p.pot++;return{c}}
-  const i=pick(pool);p.bag.push(i);return{c,i}}
+  /* things from the last few floors turn up more often than old ones */const near=pool.filter(i=>(GEAR[i].f||1)>TF()-4),i=pick(near.length&&R()<.65?near:pool);p.bag.push(i);return{c,i}}
 const nextBox=()=>{SFX.tap();checkpoint();if(shopBox)return shop();G.boxes.length?openBoxes():closePanel()};
 function equip(i){const g=GEAR[i],b=maxHp();p.gear[g.s]=i;p.hp=clamp(p.hp+Math.max(0,maxHp()-b),1,maxHp());SFX.open();atkPic()}
 const POT=()=>Math.round(Math.max(40,maxHp()*.45));
@@ -1618,14 +1618,14 @@ const CURSE={
  power:{n:'Power cut',d:'A third less mana',i:'sp_wizard',ok:()=>p.cls},
  shame:{n:'Cone of shame',d:'You wear the vet\'s cone. Your real hat does nothing',i:'cone',ok:()=>p.gear.hat>=0},
  late:{n:'Late fee',d:'Two minutes off the clock, right now',i:'clock',ok:()=>G.time>240,now:()=>{G.time-=120}},
- repo:{n:'Repossession',d:()=>`Brenda takes your ${TIER[G.boxes[0]].toLowerCase()} box`,i:'box',ok:()=>G.boxes.length,now:()=>{G.boxes.shift()}}};
+ repo:{n:'Repossession',d:()=>`Brenda takes your ${TIER[G.boxes[0]|0].toLowerCase()} box`,i:'box',ok:()=>G.boxes.length,now:()=>{G.boxes.shift()}}};
 const cursed=k=>!!(G&&G.curse&&G.curse.includes(k));
 const lasting=()=>(G.curse||[]).filter(k=>CURSE[k]&&!CURSE[k].now);
 function die(why){SFX.dead();buzz('dead');mode='dead';play('');poof(p.x,p.y-6,'#ff5470',30,120);shake=8;G.deaths++;G.fd=(G.fd|0)+1;const first=!G.cites.includes('die'),m=roomAt(p.x,p.y),old=G.grave?.v|0,v=p.coin;
   G.grave=v>0&&m?{x:p.x,y:p.y,v}:null;p.coin=0;const Q=pickCurses();G.curseQ=Q;G.time=why==='time'?240:Math.max(G.time,120);store.set('run',{G,p});
   setTimeout(()=>{panel(`<h2>${why==='time'?'The floor collapsed':'You died'}</h2><p class="brenda">${why==='time'?'You are now between floors. You are the insulation.':pick(['That was avoidable. I have it from six angles.','Dead. On camera. In THAT hat.','He\'s down! Please hold while I pretend not to be upset.','Contestant down! His van is still running, you know.'])}</p>
    ${v?`<div class="cls lost">${img('sack',44)}<span><b>You dropped ${v} coin${v===1?'':'s'}</b><small>They're where you fell. Get back there and pick them up. Die again first and they're gone.</small></span></div>`:''}${old?`<p class="hint">The ${old} coins you dropped last time are gone. The rats say thank you.</p>`:''}
-   <h3>Pick your punishment</h3><div class="list">${Q.map(k=>`<button data-c="${k}">${k==='repo'?img('box'+G.boxes[0],44):img('b_'+CURSE[k].i,44)}<span><b>${CURSE[k].n}</b><small>${typeof CURSE[k].d==='function'?CURSE[k].d():CURSE[k].d}${CURSE[k].now?'':', until the next floor'}</small></span></button>`).join('')||'<p class="hint">You already have all of them. Brenda is impressed. Off you go.</p>'}</div>${Q.length?'':'<button id="again" class="go">Get back up</button>'}<p class="hint">You wake up ${G.safe?'in the safe room':'where you came in'}.</p><button id="quitrun">Give up this run</button>`);
+   <h3>Pick your punishment</h3><div class="list">${Q.map(k=>`<button data-c="${k}">${k==='repo'?img('box'+(G.boxes[0]|0),44):img('b_'+CURSE[k].i,44)}<span><b>${CURSE[k].n}</b><small>${typeof CURSE[k].d==='function'?CURSE[k].d():CURSE[k].d}${CURSE[k].now?'':', until the next floor'}</small></span></button>`).join('')||'<p class="hint">You already have all of them. Brenda is impressed. Off you go.</p>'}</div>${Q.length?'':'<button id="again" class="go">Get back up</button>'}<p class="hint">You wake up ${G.safe?'in the safe room':'where you came in'}.</p><button id="quitrun">Give up this run</button>`);
    const back=k=>{SFX.tap();if(k){(G.curse??=[]).push(k);CURSE[k].now?.()}G.curseQ=null;closePanel();begin();if(k)bark(pick(['Punishment applied! It is for your own good. It is for the ratings.','I have done the paperwork. You have done the dying.','This hurts me more than it hurts you. That is a lie.']));if(first)cite('die')};
    $('pin').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>back(b.dataset.c));if($('again'))$('again').onclick=()=>back();
    $('quitrun').onclick=()=>{SFX.tap();store.del('run');title()}},900)}
@@ -1700,7 +1700,7 @@ const toBag=y=>()=>{mode='play';bag();$('pin').scrollTop=y},here=()=>$('pin').sc
 
 /* gear, held up against what he has on now */
 const STATS=[['hp','Health',v=>'+'+v,1],['def','Damage taken',v=>'-'+v,1],['dmg','Damage',v=>'+'+v,1],['crit','Critical hits',v=>'+'+pct(v),1],['rate','Attack speed',v=>'+'+pct(v),1],['reach','Reach',v=>'+'+v,1],['sp','Walking speed',v=>'+'+pct(v/78),1],['goat','Goat comes back',v=>pct(v)+' sooner',1],['dash','Roll comes back',v=>pct(v)+' sooner',1],['view','Viewers',v=>'+'+pct(v),1]];
-const TAGS={shot:'Shoots',pierce:'Goes through enemies',leech:'Steals a little health with every hit',zap:'Jumps to nearby enemies',dry:'Walk through water at full speed',glow:'Lights up the dark',grip:'Escalators can\'t move you'};
+const TAGS={shot:'Shoots',pierce:'Goes through enemies',leech:'Steals a little health with every hit',zap:'Jumps to nearby enemies',dry:'Walk through water at full speed',glow:'Lights up the dark',grip:'Belts and tipping floors can\'t move you'};
 function gearRows(g){const now=p.gear[g.s]>=0?GE(p.gear[g.s]):null,same=now===g,cmp=(a,b)=>same||Math.abs(a-b)<.001?0:a>b?1:-1;
   if(g.s==='weapon'){const hit=w=>(w.dmg*(1+Math.min(12,TF()-1)*.12)+(stat('dmg')+(p.lv-1)*1.2)*heft(w))*(cursed('soft')?.8:1),sp=w=>(1+stat('rate'))/w.rate,n=now||GEAR[0];
     return[['Damage a hit',Math.round(hit(g)),cmp(Math.round(hit(g)),Math.round(hit(n)))],['Hits a second',one(sp(g)),cmp(sp(g),sp(n))],['Damage a second',Math.round(perSec(g,hit(g),sp(g))),cmp(Math.round(perSec(g,hit(g),sp(g))),Math.round(perSec(n,hit(n),sp(n))))],...(g.shot?[['Shots before a refill',g.mag],['Refill takes',one(g.rel)+' seconds']]:[]),['Reach',g.shot?'Across the room':(g.reach||0)<19?'Short':g.reach<25?'Medium':'Long',0],['Shoves them back',g.kb<70?'A bit':g.kb<150?'Yes':'A lot',0]]}
@@ -2033,7 +2033,7 @@ Object.assign(KIND,{
  parcel:{hp:26,sp:50,dmg:11,xp:9,c:3,w:6,h:5,ai:'leap'},scan:{hp:18,sp:54,dmg:9,xp:8,c:3,w:6,h:5,fly:1,ai:'wobble'},taper:{hp:28,sp:34,dmg:10,xp:10,c:4,w:5,h:4,ai:'shoot',shot:'tape'},
  lifter:{hp:44,sp:36,dmg:13,xp:12,c:6,w:8,h:5,ai:'dash',dash:205,run:.7},picker:{hp:36,sp:28,dmg:10,xp:11,c:5,w:6,h:5,ai:'grab'},
  holder:{hp:28,sp:38,dmg:10,xp:11,c:9,w:5,h:4,ai:'shoot',shot:'coin'},guard:{hp:40,sp:36,dmg:12,xp:12,c:5,w:7,h:5,ai:'shell'},
- linda:{hp:500,sp:42,dmg:13,xp:150,c:60,w:15,h:9,boss:1},sameday:{hp:1350,sp:0,dmg:14,xp:340,c:200,w:18,h:12,boss:1},chairman:{hp:2100,sp:36,dmg:15,xp:500,c:300,w:14,h:10,boss:1}});
+ linda:{hp:500,sp:42,dmg:13,xp:150,c:60,w:15,h:9,boss:1},sameday:{hp:1350,sp:0,dmg:14,xp:340,c:200,w:18,h:12,boss:1},chairman:{hp:3600,sp:36,dmg:15,xp:500,c:300,w:14,h:10,boss:1}});
 /* grabs you with a hook and reels you in */
 AI.grab=(e,dt,c)=>{const w=c.d<50?-1:c.d>90?1:0;c.mx=c.dx/c.d*e.sp*w;c.my=c.dy/c.d*e.sp*w;if(e.t>2.1){e.st='aim';c.mx=c.my=0;if(e.t>2.6){e.t=R()*.5;e.st='';fire(e,c.a,185,e.dmg,{k:'hook',pull:1,l:1});SFX.swing()}}};
 /* ---- a crane goes over and lets things go. what lands might be worth smashing ---- */
@@ -2249,9 +2249,10 @@ $('scin').onclick=()=>{SFX.tap();saveIn()};
 
 /* ---------- balance: every piece of gear is set against a target for its floor, its rarity and its slot ----------
    weapons: damage a second. longer reach, stealing health, jumping and going through things all cost some of it.
-   shooting is safer, so once you count the refill it comes out at about two thirds of swinging */
+   shooting is safer, so once you count the refill it comes out at about two thirds of swinging
+   early on, and closer to four fifths deep down, where the rooms fill up faster */
 const FLOORED=g=>g.f===99?3:(g.f||1);
-function setWeapon(g){const f=FLOORED(g);let t=26*(1+.28*(f-1))*(1+.16*g.q);if(g.shot)t*=g.pierce?1.15:1.2;else t*=Math.sqrt(24/(g.reach||19));if(g.zap)t*=.85;if(g.leech)t*=.9;const d=t*g.rate;g.dmg=d<12?Math.round(d*2)/2:Math.round(d)}
+function setWeapon(g){const f=FLOORED(g);let t=26*(1+.28*(f-1))*(1+.16*g.q);if(g.shot)t*=(g.pierce?1.15:1.2)+Math.max(0,Math.min(6,f-4))*.07;else t*=Math.sqrt(24/(g.reach||19));if(g.zap)t*=.85;if(g.leech)t*=.9;const d=t*g.rate;g.dmg=d<12?Math.round(d*2)/2:Math.round(d)}
 for(const g of GEAR)if(g.s==='weapon'&&g.i!=='bar')setWeapon(g);
 /* hats, boots and pockets */
 const WORN={cone:{hp:15},duck:{hp:10},slipper:{sp:10},hay:{goat:.45},lamp:{hp:28},ghat:{hp:45,crit:.1,dmg:2},blades:{sp:30,dash:.35},basket:{hp:40},card:{dmg:6,crit:.2},phones:{hp:50},lanyard:{crit:.15,dmg:2},loafers:{def:2},wig:{hp:60},star:{dmg:10,goat:.4},boxhat:{hp:60},crocs:{def:4}};
@@ -2475,8 +2476,8 @@ Object.assign(KIND,{
  gull:{hp:22,sp:56,dmg:10,xp:11,c:3,w:6,h:5,fly:1,ai:'wobble'},prawn:{hp:34,sp:38,dmg:11,xp:12,c:5,w:6,h:4,ai:'shoot',shot:'gravy'},towel:{hp:38,sp:48,dmg:13,xp:13,c:4,w:7,h:5,ai:'leap'},tourist:{hp:40,sp:34,dmg:11,xp:13,c:12,w:5,h:4,ai:'flash'},lounger:{hp:46,sp:34,dmg:14,xp:13,c:4,w:8,h:5,ai:'shell'},
  shade:{hp:34,sp:50,dmg:11,xp:14,c:4,w:5,h:4,ai:'lurk'},keyring:{hp:22,sp:54,dmg:10,xp:12,c:4,w:5,h:5,fly:1,ai:'wobble'},rollup:{hp:46,sp:38,dmg:12,xp:15,c:6,w:7,h:5,ai:'shell'},oldbulb:{hp:28,sp:30,dmg:10,xp:13,c:5,w:5,h:5,ai:'shoot',shot:'fire'},casefile:{hp:42,sp:44,dmg:12,xp:14,c:7,w:7,h:5,ai:'leap'},
  nigel:{hp:520,sp:34,dmg:13,xp:170,c:65,w:10,h:9,boss:1},carryon:{hp:1400,sp:38,dmg:14,xp:360,c:210,w:16,h:11,boss:1},corky:{hp:540,sp:38,dmg:13,xp:180,c:70,w:11,h:9,boss:1},castle:{hp:1450,sp:26,dmg:15,xp:380,c:220,w:20,h:12,boss:1},
- gerald:{hp:540,sp:52,dmg:14,xp:190,c:75,w:9,h:8,boss:1},bigduck:{hp:1500,sp:30,dmg:15,xp:400,c:230,w:18,h:12,boss:1},fitz:{hp:560,sp:42,dmg:13,xp:200,c:80,w:10,h:9,boss:1},gravy:{hp:1550,sp:40,dmg:15,xp:420,c:240,w:18,h:11,boss:1},
- caretaker:{hp:580,sp:32,dmg:14,xp:210,c:85,w:10,h:9,boss:1},nobody:{hp:1500,sp:40,dmg:15,xp:450,c:250,w:12,h:10,boss:1}});
+ gerald:{hp:540,sp:52,dmg:14,xp:190,c:75,w:9,h:8,boss:1},bigduck:{hp:1900,sp:30,dmg:15,xp:400,c:230,w:18,h:12,boss:1},fitz:{hp:560,sp:42,dmg:13,xp:200,c:80,w:10,h:9,boss:1},gravy:{hp:2100,sp:40,dmg:15,xp:420,c:240,w:18,h:11,boss:1},
+ caretaker:{hp:580,sp:32,dmg:14,xp:210,c:85,w:10,h:9,boss:1},nobody:{hp:2300,sp:40,dmg:15,xp:450,c:250,w:12,h:10,boss:1}});
 for(const t of THEMES.slice(8,13))for(const k of new Set([...t.bag,...t.late,t.key,t.boss]))if(k!=='duck')KIND[k].xp=Math.round(KIND[k].xp*1.7);
 /* a camera flash: stand in front of it and it stings. a coloured fan of light, all at once */
 AI.flash=(e,dt,c)=>{const w=c.d<54?-1:c.d>84?1:0;c.mx=c.dx/c.d*e.sp*w;c.my=c.dy/c.d*e.sp*w;if(e.t>2){e.st='aim';c.mx=c.my=0;if(e.t>2.55){e.t=R()*.5;e.st='';for(const s of[-.45,-.22,0,.22,.45])fire(e,c.a+s,170,e.dmg,{k:'flash',l:.55});blip(1800,.08,2400,'square',.08)}}};

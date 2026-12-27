@@ -15,7 +15,7 @@ Object.assign(KIND,{
  parcel:{hp:26,sp:50,dmg:11,xp:9,c:3,w:6,h:5,ai:'leap'},scan:{hp:18,sp:54,dmg:9,xp:8,c:3,w:6,h:5,fly:1,ai:'wobble'},taper:{hp:28,sp:34,dmg:10,xp:10,c:4,w:5,h:4,ai:'shoot',shot:'tape'},
  lifter:{hp:44,sp:36,dmg:13,xp:12,c:6,w:8,h:5,ai:'dash',dash:205,run:.7},picker:{hp:36,sp:28,dmg:10,xp:11,c:5,w:6,h:5,ai:'grab'},
  holder:{hp:28,sp:38,dmg:10,xp:11,c:9,w:5,h:4,ai:'shoot',shot:'coin'},guard:{hp:40,sp:36,dmg:12,xp:12,c:5,w:7,h:5,ai:'shell'},
- linda:{hp:500,sp:42,dmg:13,xp:150,c:60,w:15,h:9,boss:1},sameday:{hp:1350,sp:0,dmg:14,xp:340,c:200,w:18,h:12,boss:1},chairman:{hp:2100,sp:36,dmg:15,xp:500,c:300,w:14,h:10,boss:1}});
+ linda:{hp:500,sp:42,dmg:13,xp:150,c:60,w:15,h:9,boss:1},sameday:{hp:1350,sp:0,dmg:14,xp:340,c:200,w:18,h:12,boss:1},chairman:{hp:3600,sp:36,dmg:15,xp:500,c:300,w:14,h:10,boss:1}});
 /* grabs you with a hook and reels you in */
 AI.grab=(e,dt,c)=>{const w=c.d<50?-1:c.d>90?1:0;c.mx=c.dx/c.d*e.sp*w;c.my=c.dy/c.d*e.sp*w;if(e.t>2.1){e.st='aim';c.mx=c.my=0;if(e.t>2.6){e.t=R()*.5;e.st='';fire(e,c.a,185,e.dmg,{k:'hook',pull:1,l:1});SFX.swing()}}};
 /* ---- a crane goes over and lets things go. what lands might be worth smashing ---- */
