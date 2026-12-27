@@ -16,9 +16,9 @@ Object.assign(KIND,{
 let beams=[],beamT=6;
 function beam(m,ax,dir,sp=78){const L=ax?RW:RH;beams.push({ax,dir,sp,m:m.c,pos:((ax?m.x:m.y)+(dir>0?1:L-1))*T,w:.8})}
 function beamStep(dt){const m=rooms[lock];if(!m){beams=[];beamT=4;return}
- if(FL()===6&&m.type==='fight'&&(beamT-=dt)<0){beamT=8+R()*3;beam(m,R()<.5?1:0,R()<.5?1:-1)}
+ if((FL()===6||FL()===11)&&m.type==='fight'&&(beamT-=dt)<0){beamT=8+R()*3;if(FL()===11)SFX.steam();beam(m,R()<.5?1:0,R()<.5?1:-1)}
  for(const b of beams){if(b.w>0){b.w-=dt;if(b.w<=0)blip(220,.5,440,'sawtooth',.09);continue}b.pos+=b.dir*b.sp*dt;const d=Math.abs((b.ax?p.x:p.y)-b.pos);if(d<4){if(p.roll>0){if(!b.ok){b.ok=1;word(p.x,p.y-22,'THROUGH!','#5cf2c2')}}else hitMe(Math.round(10*MEAN()),b.ax?(b.dir>0?0:3.14):(b.dir>0?1.57:-1.57))}const a=(b.ax?m.x:m.y)*T,e=a+(b.ax?RW:RH)*T;if(b.pos<a+12||b.pos>e-12)b.done=1}beams=beams.filter(b=>!b.done)}
-function beamDraw(){for(const b of beams){const m=rooms[b.m],x=m.x*T+T,y=m.y*T+T,w=(RW-2)*T,h=(RH-2)*T,on=b.w<=0;X.fillStyle=on?'#ff3b4a33':(tm*14|0)%2?'#ff3b4a55':'#ff3b4a11';const P_=Math.round(b.pos);if(b.ax){X.fillRect(P_-6,y,12,h);X.fillStyle=on?'#ff3b4a':'#ff3b4a88';X.fillRect(P_-1,y,2,h);if(on){X.fillStyle='#fff';X.fillRect(P_,y,1,h)}}else{X.fillRect(x,P_-6,w,12);X.fillStyle=on?'#ff3b4a':'#ff3b4a88';X.fillRect(x,P_-1,w,2);if(on){X.fillStyle='#fff';X.fillRect(x,P_,w,1)}}}}
+function beamDraw(){const rc=FL()===11?'#4fc8f8':'#ff3b4a';for(const b of beams){const m=rooms[b.m],x=m.x*T+T,y=m.y*T+T,w=(RW-2)*T,h=(RH-2)*T,on=b.w<=0;X.fillStyle=on?rc+'44':(tm*14|0)%2?rc+'55':rc+'11';const P_=Math.round(b.pos);if(b.ax){X.fillRect(P_-6,y,12,h);X.fillStyle=on?rc:rc+'88';X.fillRect(P_-1,y,2,h);if(on){X.fillStyle='#fff';X.fillRect(P_,y,1,h)}}else{X.fillRect(x,P_-6,w,12);X.fillStyle=on?rc:rc+'88';X.fillRect(x,P_-1,w,2);if(on){X.fillStyle='#fff';X.fillRect(x,P_,w,1)}}}}
 /* ---- the servers ---- */
 function hitServer(q){q.hp=(q.hp??5)-1;q.fl=tm;SFX.hit();shake=Math.max(shake,2);poof(q.x,q.y-10,'#6fc6ff',5);if(q.hp>0)return;props.splice(props.indexOf(q),1);G.broke.push(q.id);G.srv=(G.srv|0)+1;SFX.boom();shake=9;poof(q.x,q.y-8,'#6fc6ff',40,130);
  queue=queue.filter(z=>!z.kev);const n=G.srv;G.after=n;setTimeout(()=>{const go=()=>{if(mode!=='play'||lock>=0){setTimeout(go,300);return}talk(TALK['srv'+n],()=>{if(n===3)brendaBack()})};go()},500);checkpoint()}

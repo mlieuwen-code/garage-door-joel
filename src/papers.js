@@ -1,5 +1,5 @@
 /* ---------- memos sorted by floor, and citations sorted by what you did ---------- */
-const MEMOF=[8,13,18,23,28,33,38,43,45];
+const MEMOF=[8,13,18,23,28,33,38,43,47,51,55,59,63,65];
 const CGROUP=[
  ['Bosses beaten',['karen','lord','valet','doug','sweeper','repo','gking','manager','randy','sale','hr','kevin','director','chet','linda','sameday','chairman']],
  ['Story',['ana','back','recall','sign','page2','end']],

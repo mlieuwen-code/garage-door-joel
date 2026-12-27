@@ -48,6 +48,9 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `rooms.js` | Bigger maps, puzzle rooms and side jobs |
 | `trade.js` | The garage door puzzles: hang it, balance it, line up the safety eyes |
 | `dustin.js` | Dustin's part of the story |
+| `deep.js` | Floors 9 to 13: layouts, monsters, bosses and floor tricks |
+| `deepart.js` | Pictures, gear and music for floors 9 to 13 |
+| `deeptalk.js` | Story, side jobs, memos and two puzzles for floors 9 to 13 |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
