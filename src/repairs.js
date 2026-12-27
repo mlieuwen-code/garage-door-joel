@@ -52,7 +52,7 @@ const makeSensor1=makeSensor;makeSensor=function(r,m,s,prop){const lv=s.lv|0;s.l
  for(let k=0;k<64;k++){A.forEach((q,i)=>q.o=k>>i&1);if(beamPath(m,s).hit)break}const g=A.map(q=>q.o);let n=0;do{A.forEach((q,i)=>q.o=g[i]);for(let i=0;i<6;i++)if(r()<.5){A[i].o^=1;A[(i+1)%6].o^=1}}while((A.filter((q,i)=>q.o!==g[i]).length<3||beamPath(m,s).hit)&&n++<50)};
 turnMirror=function(q){const m=rooms[q.room],s=PZS[m.c];if(!s||s.ok)return;q.o=q.o?0:1;if(q.ln){const o=props.find(z=>z.k==='mir'&&z.room===q.room&&z.ln===q.ln%6+1);if(o)o.o=o.o?0:1}SFX.spike();buzz('hit');if(beamPath(m,s).hit)solved(m)};
 
-dressPuz=function(r0,m,prop){const r=seeded(G.seed*3+m.c*977+11),lv=pzLv(m.pz),s=PZS[m.c]={k:m.pz,lv},ok=!!G.rooms[m.c]?.ok;prop(m,'gd',CX-3,.8,{solid:1,hw:21,talk:ok?'Look inside':PZ[m.pz][0],up:ok?1:0});lights.push([(m.x+CX-3)*T+8,(m.y+1.7)*T,ok?46:34]);
+dressPuz=function(r0,m,prop){const r=seeded(G.seed*3+m.c*977+11),lv=pzLv(m.pz),s=PZS[m.c]={k:m.pz,lv},ok=!!G.rooms[m.c]?.ok;prop(m,'gd',CX-3,.8,{solid:1,hw:18,talk:ok?'Look inside':PZ[m.pz][0],up:ok?1:0});lights.push([(m.x+CX-3)*T+8,(m.y+1.7)*T,ok?46:34]);
  if(m.pz==='breaker'){const z=s.z=lv?5:4;s.g=Array(z*z).fill(1);const S=new Set();while(S.size<[7,9,12][lv])S.add(r()*z*z|0);for(const k of S)flip(s.g,k,z);if(s.g.every(Boolean))flip(s.g,z+1,z);s.s=[...s.g]}
  if(m.pz==='panels')makePanels(r,s);if(m.pz==='balance')makeBalance(r,s);if(m.pz==='sensor')makeSensor(r,m,s,prop);if(m.pz==='code')makeCode(r,s);if(m.pz==='jam')makeJam(r,s);if(m.pz==='wire')makeWire(r,s);if(m.pz==='dip')makeDip(s,r);if(m.pz==='chain')makeChain(r,s,lv?6:5);
  if(ok)s.ok=1};

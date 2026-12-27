@@ -55,6 +55,8 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `harder.js` | Makes each puzzle harder every time it comes back |
 | `chaos.js` | Breakable scenery, stupid things to touch, showing off and presents from the audience |
 | `repairs.js` | Broken garage doors: the puzzle rooms, ten kinds of repair at three levels |
+| `twohands.js` | The Two-Tool Tradesman: a fifth class that carries two weapons |
+| `rest.js` | The headlamp on P2, and sleeping on the couch to heal |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

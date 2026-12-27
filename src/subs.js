@@ -38,7 +38,7 @@ function ghostRun(x,y,a,m,seen){const c=Math.cos(a),s=Math.sin(a);fx.push({k:'gh
 /* called for every hit, every kill, every hit on Joel, and every step */
 function subHit(e){if(p.sub==='freq'&&R()<.25){const o=live().filter(o=>o!==e&&dist(o,e)<110).sort((a,b)=>dist(a,e)-dist(b,e))[0]||(e.boss&&!e.dead?e:null);if(o){bolt(e,o,.35);blip(1200,.08,300,'sawtooth',.1)}}}
 function subKill(e,by){if(p.sub==='demo'&&by!=='chain'&&!e.boss&&G.floor)fx.push({k:'fuse',x:e.x,y:e.y,t:0,l:.18,step(f){if(f.t>.12&&!f.hit){f.hit=1;blast(f.x,f.y,38,.6,'chain')}}});
-  if(e.void>0){if(p.sub==='print'){heal(Math.max(3,Math.round(maxHp()*.03)))}if(p.sub==='claims')for(let i=0;i<2;i++)drop('coin',e.x,e.y,{v:1})}}
+  if(e.void>0){if(p.sub==='print'){heal(Math.max(3,Math.round(maxHp()*.03)))}if(p.sub==='claims')for(let i=0;i<2;i++)drop('coin',e.x,e.y,{v:1,ttl:4})}}
 function subHurt(d){if(p.ride>0||p.fort>0)d=Math.max(1,Math.round(d*.5));return d}
 function subHurtAfter(){if(p.fort>0){for(const e of hits(p.x,p.y,44)){daze(e,.6);hurt(e,power()*.7,Math.atan2(e.y-p.y,e.x-p.x),340,'spell')}fx.push({k:'ring',x:p.x,y:p.y,r:44,t:0,l:.22})}}
 function subDeny(){if(p.sub!=='claims')return;const T=live();for(const e of T)bolt(p,e,.4);word(p.x,p.y-34,'PAY UP','#7fe0a0')}
