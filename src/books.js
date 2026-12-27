@@ -15,7 +15,7 @@ const BOOK={
  step:{n:'Shortcuts',sp:'Side Door',cost:25,d:'You vanish and step out further along, with a bang. Nothing can hit you on the way.'},
  heal:{n:'First Aid, Second Edition',sp:'Patch Up',cost:70,d:'Gives you back a third of your health.'},
  tools:{n:'The Flying Toolbox',sp:'Tool Orbit',cost:45,d:'Three wrenches circle you for 8 seconds. They hit monsters and knock shots away.'},
- duck:{n:'Poultry Law',sp:'Quack',cost:50,d:'Turns the three closest monsters into harmless ducks. Bosses just get very annoyed.'},
+ duck:{n:'Poultry Law',sp:'Quack',cost:50,d:'Turns the closest monsters into harmless ducks. Bosses just get very annoyed.'},
  fire:{n:'Hot Work Permit',sp:'Torch Fan',cost:35,d:'Throws a fan of fire that goes through everything.'},
  magnet:{n:'Magnets: How They Work',sp:'Big Magnet',cost:40,d:'Drags every monster into one heap and bangs their heads together. Picks up coins too.'}};
 for(const k in BOOK)ART['b_bk_'+k]=bigPic(BIG['bk_'+k]);
@@ -27,8 +27,7 @@ const lvOf=k=>(p.books||{})[k]|0,strong=()=>1+.25*(lvOf(p.book)-1);
 /* one book in some boxes. the first box after you get a class always has one */
 function bookRoll(t){if(!p.cls)return null;const L=Object.keys(BOOK).filter(k=>lvOf(k)<3);if(!L.length)return null;const none=!Object.keys(p.books||{}).length;if(!none&&R()>[.14,.24,.36,.5][t])return null;const nw=L.filter(k=>!lvOf(k));return pick(nw.length&&R()<.75?nw:L)}
 function learn(k){p.books??={};p.books[k]=lvOf(k)+1;const first=!p.book;if(first)p.book=k;cite('book');magSet();if(first)G.bookTip=1;return first}
-function bookPrize(k){const had=lvOf(k),b=BOOK[k];learn(k);panel(`<h2>You got</h2><div class="prize r2">${img('b_bk_'+k,112)}<b>${b.n}</b><i>${had?`You had this one. Now it is level ${had+1}: stronger.`:'A spell book!'}</i><span>${b.sp}: ${b.d} Costs ${b.cost} mana.</span></div>${p.book!==k?`<p class="hint">On the gold button now: ${BOOK[p.book].sp}</p><button id="eq" class="go">Put this one on the button</button><button id="more">Keep it in the bag</button>`:`<button id="more" class="go">${G.boxes.length?'Next box':'Done'}</button>`}`);
- if($('eq'))$('eq').onclick=()=>{p.book=k;magSet();SFX.open();nextBox()};$('more').onclick=nextBox}
+function bookPrize(k){const had=lvOf(k);learn(k);const on=p.book===k;cardUp({...bookCard(k),note:had?`You had this one. Now it's level ${had+1}, so it's stronger.`:on?'It\'s on your gold button.':`A new spell! On your gold button now: ${BOOK[p.book].sp}.`,back:nextBox,backText:on?moreText():'Keep it in the bag',btns:on?[]:[{t:'Put it on the button',go:1,f:()=>{p.book=k;magSet();SFX.open();nextBox()}}]})}
 const bookBag=()=>p.cls?`<h3>Spell books</h3><div class="list">${Object.keys(BOOK).filter(lvOf).map(k=>`<button data-b="${k}" aria-pressed="${p.book===k}">${img('b_bk_'+k,58)}<span><b>${BOOK[k].sp}</b><i class="lvl">Level ${lvOf(k)}${lvOf(k)>2?', the most it can be':''}</i><small>${BOOK[k].d} Costs ${BOOK[k].cost} mana.</small></span></button>`).join('')||'<p class="hint">None yet. Try the loot boxes.</p>'}</div>`:'';
 
 /* ---- casting ---- */

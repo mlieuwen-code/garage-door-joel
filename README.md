@@ -37,6 +37,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `subs.js` | The eight subclasses |
 | `death.js` | What happens when Joel dies |
 | `books.js` | Spell books |
+| `cards.js` | Item, spell and monster cards, and the vending machine |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
