@@ -51,6 +51,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `deep.js` | Floors 9 to 13: layouts, monsters, bosses and floor tricks |
 | `deepart.js` | Pictures, gear and music for floors 9 to 13 |
 | `deeptalk.js` | Story, side jobs, memos and two puzzles for floors 9 to 13 |
+| `perks.js` | The level page: perks picked, totals and where boosts came from |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
