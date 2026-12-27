@@ -65,6 +65,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `views.js` | Viewers in millions, and viewer awards |
 | `bagbench.js` | The workbench, from the bag |
 | `doll.js` | Joel at the top of the bag, with his gear, perks and buffs |
+| `pranks.js` | Prank calls |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
