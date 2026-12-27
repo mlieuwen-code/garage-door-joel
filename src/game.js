@@ -80,7 +80,10 @@ function move(e,dx,dy){let hit=false;if(dx){if(!blocked(e,e.x+dx,e.y))e.x+=dx;el
 const KIND={dummy:{hp:999,sp:0,dmg:0,xp:0,c:0,w:6,h:5},mould:{hp:27,sp:29,dmg:11,xp:5,c:2,w:5,h:4},rat:{hp:20,sp:48,dmg:10,xp:5,c:2,w:6,h:4},permit:{hp:15,sp:42,dmg:8,xp:4,c:1,w:5,h:5,fly:1},handy:{hp:24,sp:32,dmg:10,xp:7,c:3,w:5,h:5},mimic:{hp:85,sp:54,dmg:17,xp:14,c:12,w:6,h:5},boiler:{hp:400,sp:23,dmg:16,xp:45,c:25,w:12,h:10,boss:1},lord:{hp:980,sp:30,dmg:20,xp:90,c:60,w:11,h:10,boss:1}};
 /* how much harder each floor hits, and how much it takes to put things down */
 /* and she goes a little easier on you each time you die on a floor */
-const PITY=()=>Math.max(.6,1-Math.max(0,(G.fd|0)-2)*.08),TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*([1,1.9,2.9,4.1,5.6,7,8.6,9.8,11][TF()-1]||(TF()<15?11+(TF()-9)*.7:14.5+(TF()-14)*.9)),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*([1,1.4,1.85,2.4,2.8,3.1,3.4,3.6,3.8][TF()-1]||(TF()<15?3.8+(TF()-9)*.14:4.5+(TF()-14)*.2));
+const PITY=()=>Math.max(.5,1-Math.max(0,(G.fd|0)-1)*.1);
+/* one number for each floor, tuned by measuring how much damage a run takes there. every floor has to be harder than the one before */
+const HARD=[1,1.9,2.6,3.9,5.1,6.7,9.4,10.9,12.2,13.4,14.3,15.1,15.8,16.2],HURT=[1,1.4,1.45,2.2,2.55,3.05,3.7,4.2,4.4,5.2,5.25,5.4,5.5,5.3];
+const TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*(HARD[TF()-1]||16.2+(TF()-14)*.9),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*(HURT[TF()-1]||6.1+(TF()-14)*.2);
 function spawn(k,x,y,wait=.7){if(FOES[k]&&!G.met_.includes(k)){G.met_.push(k);radio(FOES[k][1])}const b=KIND[k],f=TOUGH(),e={k,...b,max:b.hp*f,hp:b.hp*f,dmg:Math.round(b.dmg*MEAN()),x,y,vx:0,vy:0,t:R()*2,wait,stun:0,flash:0,a:0,f:0,face:1,st:'',n:0};ents.push(e);poof(x,y,'#fff6dc',8);return e}
 function poof(x,y,c,n=8,s=60){for(let i=0;i<n;i++){const a=R()*6.28,v=s*(.3+R());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.25+R()*.35,c,z:R()<.4?2:1})}}
 const word=(x,y,t,c='#fff')=>texts.push({x,y,t:String(t),c,l:.8});
