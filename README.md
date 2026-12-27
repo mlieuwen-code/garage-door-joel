@@ -2,7 +2,7 @@
 
 A retro dungeon crawler for phone, tablet or keyboard. Joel came to install a garage door opener. It installed him.
 
-Seven floors so far: the stolen garages, a flooded parkade, a blacked-out parkade, a stolen suburb, an endless mall, Head Office and the TV studio. Runs are saved on the device you play on.
+Nine floors and an ending: the stolen garages, a flooded parkade, a blacked-out parkade, a stolen suburb, an endless mall, Head Office, the TV studio, a warehouse, and floor 23 at the very bottom. Runs are saved on the device you play on.
 
 ## Controls
 
