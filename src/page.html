@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Garage Door Joel</title>
-<meta name="claude:search" content="A retro pixel-art dungeon crawler for phone or keyboard. You play Joel, a garage door technician, and a talking goat. A strange new door opener swallows them into a televised dungeon built from stolen garages. A playable intro and a training room teach the moves, then five floors follow: garages, two parkades, a stolen suburb, an endless mall, Head Office and the TV studio. Fight room to room in real time, earn sarcastic citations, open loot boxes in the safe room and beat the final boss before the floor collapses.">
+<meta name="claude:search" content="A retro pixel-art dungeon crawler for phone or keyboard. You play Joel, a garage door technician, and a talking goat. A strange new door opener swallows them into a televised dungeon built from stolen garages. A playable intro and a training room teach the moves, then nine floors follow: garages, two parkades, a stolen suburb, an endless mall, Head Office and the TV studio. Then a warehouse, and a long fall to floor 23. Fight room to room in real time, earn sarcastic citations, open loot boxes in the safe room and beat the final boss before the floor collapses.">
 <style>
 @font-face{font-family:Silk;src:url(data:font/woff2;base64,@SILK@) format("woff2");font-weight:400}
 @font-face{font-family:Silk;src:url(data:font/woff2;base64,@SILKB@) format("woff2");font-weight:700}
@@ -55,7 +55,7 @@ body:not(.touch) #thumb{display:none}
 /* training */
 #hint{position:absolute;left:10px;top:calc(84px + env(safe-area-inset-top));width:min(66%,340px);background:var(--gold);color:var(--ink);border:3px solid var(--ink);padding:9px 11px;font-size:23px;line-height:1.05;display:grid;gap:7px}#hint button{min-height:44px;padding:4px 10px;font-size:19px;justify-self:start}
 .pulse{animation:pulse .5s infinite alternate steps(3)}@keyframes pulse{to{box-shadow:0 0 0 9px var(--gold)}}#stick.pulse{opacity:1}
-#proact{position:absolute;left:50%;bottom:calc(13% + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:28px;padding:16px 28px;white-space:nowrap}#proskip{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));min-height:44px;padding:6px 12px;font-size:19px}
+body.scn #talk{background:none}#rcap{position:absolute;left:14px;right:14px;top:calc(66px + env(safe-area-inset-top));margin:auto;max-width:520px;background:#140d1cee;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--gold);padding:9px 12px;font-size:24px;line-height:1.1;text-align:center}#rcap b{color:var(--gold)}#proact{touch-action:none;position:absolute;left:50%;bottom:calc(13% + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:28px;padding:16px 28px;white-space:nowrap}#proskip{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));min-height:44px;padding:6px 12px;font-size:19px}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--plum2);border:3px solid var(--ink);padding:9px}.row img{justify-self:center;max-height:52px;object-fit:contain}#pin .row p{text-align:left;font-size:20px;line-height:1.1}.row b{display:block;color:var(--gold)}.row.no{opacity:.5;align-items:center}.row.no i{font:28px Vt;text-align:center}.gd{display:flex;gap:10px;align-items:center;justify-content:center;background:#5d7638}
 .paper{background:#fbf6e6;color:var(--ink);padding:20px 16px;border:3px solid var(--ink);transform:rotate(-1deg)}#pin .paper h2{color:#a3204c;font-size:19px;margin-bottom:12px}.paper p{font-size:23px;line-height:1.2}
 .list.ask button{display:block}.list.ask .old{opacity:.6}#pin .face{width:80px;margin:auto;border:3px solid var(--ink)}
@@ -93,7 +93,7 @@ body:not(.touch) #thumb{display:none}
 <div id="card"></div>
 <div id="cue"></div>
 <div id="hint" hidden><b id="hintt"></b><button id="hintskip">Skip training</button></div>
-<button id="proact" class="go" hidden></button><button id="proskip" hidden>Skip intro</button>
+<div id="rcap" hidden></div><button id="proact" class="go" hidden></button><button id="proskip" hidden>Skip intro</button>
 <div id="talk" hidden><div id="tbox"><img id="tface" alt=""><div id="tname"></div><p id="ttext"></p><div id="tfoot"><button id="tskip">Skip</button><span id="tnext">Tap to go on</span></div></div></div>
 <div id="panel" hidden role="dialog" aria-modal="true"><div id="pin"></div></div>
 <div id="title"><div><h1>Garage Door Joel</h1><p>He came to install an opener.<br>It installed him.</p></div><div id="menu"><button id="cont" class="go" hidden></button><button id="new" class="go">Clock in</button><button id="thumb">Steer with: left thumb</button><small id="best"></small><small class="keys">Move: WASD or arrows. Hit and talk: Space. Roll: Shift. Goat: G. Potion: H. Spells: F and R. Bag: I.</small></div></div>

@@ -39,6 +39,8 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `books.js` | Spell books |
 | `cards.js` | Item, spell and monster cards, and the vending machine |
 | `bench.js` | The workbench, scrap, weapon parts, blueprints, writing your own spell and the practice range |
+| `works.js` | Floor 8 (the Warehouse), floor 23 (the Master Opener) and the Chairman |
+| `ending.js` | The lift ride, the red handle, the ending, the credits and Callbacks |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

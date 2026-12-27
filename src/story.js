@@ -5,7 +5,7 @@ function prologue(){fresh();hush();P={s:'a',t:0,door:0,go:null,shake:0,gx:0};mod
   setTimeout(()=>P?.s==='a'&&!dia&&talk(PRO.a,()=>ask('Plug it in',()=>{P.s='b';P.t=0;SFX.open();P.shake=3;setTimeout(()=>P&&talk(PRO.b,()=>ask('Test the door',()=>{P.s='c';P.t=0;play('');SFX.gate();setTimeout(()=>P?.s==='c'&&talk(PRO.c),900)})),700)})),900)}
 function ask(t,f){if(!P)return;const b=$('proact');b.textContent=t;b.hidden=false;b.focus({preventScroll:true});b.onclick=()=>{b.hidden=true;SFX.tap();f()}}
 function endPro(){P=null;dia=null;$('talk').hidden=true;$('proact').hidden=true;$('proskip').hidden=true;begin();shake=9;SFX.boom();talk(TALK.intro)}
-$('proskip').onclick=()=>{SFX.tap();P?.go?leaveDoor():endPro()};
+$('proskip').onclick=()=>{SFX.tap();if(SCENE)return SCENE.skip?.();P?.go?leaveDoor():endPro()};
 function proTick(dt){P.t+=dt;P.shake=Math.max(0,P.shake-dt*10);if(dia&&mode==='talk')talkStep(dt);if(P.go){bigStep(dt);return}
   if(P.s==='c'){const a=P.door;P.door=Math.min(P.door+dt*.3,dia||P.t<1.5?.8:9);P.gx=Math.min(1,P.gx+dt*.55);if((a*24|0)!==(P.door*24|0)&&P.door<1)SFX.spike();if(P.door>=1){P.door=1;P.s='d';P.t=0;P.shake=9;SFX.boom();SFX.gate();play('boss');setTimeout(()=>P?.s==='d'&&talk(PRO.d,()=>{P.s='fall';P.t=0;SFX.boom();blip(500,2.6,40,'sawtooth',.2)}),900)}}
   if(P.s==='d')P.shake=Math.max(P.shake,1.2);if(P.s==='fall'&&P.t>3.4){endPro();return}proDraw()}

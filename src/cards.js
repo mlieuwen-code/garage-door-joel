@@ -11,7 +11,7 @@ const toBag=y=>()=>{mode='play';bag();$('pin').scrollTop=y},here=()=>$('pin').sc
 const STATS=[['hp','Health',v=>'+'+v,1],['def','Damage taken',v=>'-'+v,1],['dmg','Damage',v=>'+'+v,1],['crit','Critical hits',v=>'+'+pct(v),1],['rate','Attack speed',v=>'+'+pct(v),1],['reach','Reach',v=>'+'+v,1],['sp','Walking speed',v=>'+'+pct(v/78),1],['goat','Goat comes back',v=>pct(v)+' sooner',1],['dash','Roll comes back',v=>pct(v)+' sooner',1],['view','Viewers',v=>'+'+pct(v),1]];
 const TAGS={shot:'Shoots',pierce:'Goes through enemies',leech:'Steals a little health with every hit',zap:'Jumps to nearby enemies',dry:'Walk through water at full speed',glow:'Lights up the dark',grip:'Escalators can\'t move you'};
 function gearRows(g){const now=p.gear[g.s]>=0?GE(p.gear[g.s]):null,same=now===g,cmp=(a,b)=>same||Math.abs(a-b)<.001?0:a>b?1:-1;
-  if(g.s==='weapon'){const hit=w=>(w.dmg*(1+Math.min(8,G.floor-1)*.12)+stat('dmg')+(p.lv-1)*1.2)*(cursed('soft')?.8:1),sp=w=>(1+stat('rate'))/w.rate,n=now||GEAR[0];
+  if(g.s==='weapon'){const hit=w=>(w.dmg*(1+Math.min(12,TF()-1)*.12)+stat('dmg')+(p.lv-1)*1.2)*(cursed('soft')?.8:1),sp=w=>(1+stat('rate'))/w.rate,n=now||GEAR[0];
     return[['Damage a hit',Math.round(hit(g)),cmp(Math.round(hit(g)),Math.round(hit(n)))],['Hits a second',one(sp(g)),cmp(sp(g),sp(n))],['Damage a second',Math.round(hit(g)*sp(g)),cmp(Math.round(hit(g)*sp(g)),Math.round(hit(n)*sp(n)))],['Reach',g.shot?'Across the room':(g.reach||0)<19?'Short':g.reach<25?'Medium':'Long',0],['Shoves them back',g.kb<70?'A bit':g.kb<150?'Yes':'A lot',0]]}
   return STATS.filter(([k])=>g[k]||(!same&&now&&now[k])).map(([k,n,f])=>[n,g[k]?f(g[k]):'None',cmp(g[k]||0,now?.[k]||0)])}
 const KINDS={weapon:'Weapon',hat:'Head',boots:'Feet',trinket:'Pocket'};
@@ -29,7 +29,7 @@ function showJoel(y){SFX.tap();cardUp({kind:'Contestant',rank:`Level ${p.lv}`,r:
 
 /* monsters, bosses and citations */
 const WAY={hop:'Hops at you',dash:'Lines up, then charges',wobble:'Flutters about',shoot:'Keeps its distance and shoots',leap:'Jumps on you',shell:'Hides in its shell'};
-function showFoe(k,back){SFX.tap();const b=KIND[k],boss=b.boss,n=(G.kc||{})[k]|0,fl=G.floor,own=(Object.keys(BNAME).indexOf(k)>>1)+1;if(boss)G.floor=own;const hp=Math.round(b.hp*TOUGH()),dm=Math.round(b.dmg*MEAN());G.floor=fl;cardUp({kind:boss?'Boss':'Monster',rank:n?`Beaten ${n} time${n===1?'':'s'}`:'Not beaten yet',r:boss?3:1,pic:img(k+'0',120),name:boss?BNAME[k]:FOES[k][0],joke:boss?'':FOES[k][2],rows:[...(boss?[['Found on','Floor '+own]]:[]),[boss?'Health':'Health on this floor',hp],['Damage a hit',dm],...(boss?[]:[['Speed',b.sp<25?'Slow':b.sp<40?'Medium':'Fast']]),['Experience',b.xp],['Coins',b.c]],tags:[...(b.fly?['Flies over things']:[]),...(WAY[b.ai]?[WAY[b.ai]]:[])],back,backText:'Back to the guide'})}
+function showFoe(k,back){SFX.tap();const b=KIND[k],boss=b.boss,n=(G.kc||{})[k]|0,fl=G.floor,own=(Object.keys(BNAME).indexOf(k)>>1)+1;if(boss)G.floor=own;const hp=Math.round(b.hp*TOUGH()),dm=Math.round(b.dmg*MEAN());G.floor=fl;cardUp({kind:boss?'Boss':'Monster',rank:n?`Beaten ${n} time${n===1?'':'s'}`:'Not beaten yet',r:boss?3:1,pic:img(k+'0',120),name:boss?BNAME[k]:FOES[k][0],joke:boss?'':FOES[k][2],rows:[...(boss?[['Found on','Floor '+fname(own)]]:[]),[boss?'Health':'Health on this floor',hp],['Damage a hit',dm],...(boss?[]:[['Speed',b.sp<25?'Slow':b.sp<40?'Medium':'Fast']]),['Experience',b.xp],['Coins',b.c]],tags:[...(b.fly?['Flies over things']:[]),...(WAY[b.ai]?[WAY[b.ai]]:[])],back,backText:'Back to the guide'})}
 function showCite(k,y){SFX.tap();const c=CITE[k];cardUp({kind:'Citation',rank:TIER[c[2]]?TIER[c[2]]+' box':'',r:Math.min(3,c[2]|0),pic:mug('pBrenda',112),name:c[0],joke:`"${c[1]}"`,back:toBag(y),backText:'Back to the bag'})}
 
 /* a box straight out of the vending machine opens right away, then you're back at the machine */
@@ -39,7 +39,7 @@ function gearPrize(i,c){const g=GE(i);cardUp({...gearCard(g),note:(c?`And ${c} c
 const moreText=()=>shopBox?'Back to the machine':G.boxes.length?'Next box':'Done';
 
 /* ---- the vending machine: tap a thing to see its card, then buy it ---- */
-function stock(){const books=p.cls?Object.keys(BOOK).filter(k=>lvOf(k)<3):[],L=GEAR.map((g,i)=>i).filter(i=>i&&(GEAR[i].f||1)<=G.floor&&!p.bag.includes(i));
+function stock(){const books=p.cls?Object.keys(BOOK).filter(k=>lvOf(k)<3):[],L=GEAR.map((g,i)=>i).filter(i=>i&&(GEAR[i].f||1)<=TF()&&!p.bag.includes(i));
   return[{id:'pot',n:'Health potion',s:`Heals ${POT()}. You have ${p.pot}`,c:10+G.floor*5,i:'b_potion',j:'Tastes like a school bus.',rows:[['Heals',POT()],['You have',p.pot],['Your health',`${Math.ceil(p.hp)} of ${maxHp()}`]],buy:()=>p.pot++},
   {id:'time',n:'One minute of time',s:'Added to the collapse clock',c:25,i:'b_clock',j:'Slightly used. Smells of Tuesday.',rows:[['Adds','1:00'],['On the clock',`${G.time/60|0}:${String(G.time%60|0).padStart(2,'0')}`]],buy:()=>G.time+=60},
   {id:'box',n:'Mystery box',s:'Opens right away. Mostly bronze',c:40,i:'box1',j:'It rattles. Then it stops when you look at it.',rows:[['Bronze','1 in 2'],['Silver','3 in 8'],['Gold','1 in 8']],buy:()=>boughtBox(R()<.5?0:R()<.75?1:2),away:1},
@@ -63,7 +63,7 @@ function haul(W,y=0){mode='menu';const coins=W.reduce((a,w)=>a+w.c,0),pots=W.fil
 
 /* ---- pause and options. it also opens by itself if you leave the app in the middle of something ---- */
 function pauseMenu(y=0){if(mode!=='play')return;mode='menu';letGo();SFX.tap();const again=()=>{const q=here();mode='play';pauseMenu(q)};
-  panel(`<h2>Paused</h2><p class="hint">Floor ${Math.min(G.floor,99)}. The clock has stopped.</p><button id="close" class="go">Carry on</button><button id="pbag">Open the bag</button><button id="pgd" class="gd">${img('toad0',36)}<span>Dennis's survival guide</span></button><h3>Options</h3><button id="thb">Steer with: ${store.get('thumb')||'left'} thumb</button><button id="snd">Sound: ${muted?'off':'on'}</button>${canBuzz||canTick?`<button id="bzz">Vibration: ${buzzOn?'on':'off'}</button>`:''}<h3>Leaving</h3><button id="leave">Save and go to the title</button>`);$('pin').scrollTop=y;
+  panel(`<h2>Paused</h2><p class="hint">Floor ${fname(G.floor)}. The clock has stopped.</p><button id="close" class="go">Carry on</button><button id="pbag">Open the bag</button><button id="pgd" class="gd">${img('toad0',36)}<span>Dennis's survival guide</span></button><h3>Options</h3><button id="thb">Steer with: ${store.get('thumb')||'left'} thumb</button><button id="snd">Sound: ${muted?'off':'on'}</button>${canBuzz||canTick?`<button id="bzz">Vibration: ${buzzOn?'on':'off'}</button>`:''}<h3>Leaving</h3><button id="leave">Save and go to the title</button>`);$('pin').scrollTop=y;
   $('close').onclick=()=>{SFX.tap();closePanel()};$('pbag').onclick=()=>{mode='play';bag()};$('pgd').onclick=()=>guide(0,()=>{mode='play';pauseMenu()});
   $('thb').onclick=()=>{steer(document.body.classList.contains('rsteer')?'left':'right');again()};$('snd').onclick=()=>{mute(!muted);store.set('mute',muted);again()};
   if($('bzz')){if(canTick)$('bzz').append(tickLabel('tick'));$('bzz').onclick=()=>{buzzOn=!buzzOn;store.set('buzz',buzzOn);tickers();buzz('hurt');SFX.tap();setTimeout(again,60)}}
