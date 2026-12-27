@@ -11,9 +11,9 @@ function seeded(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s
 const store={get(k){try{return JSON.parse(localStorage.getItem('condemned-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('condemned-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('condemned-'+k)}catch(e){}}};
 
 /* ---- the stats Joel ends up with once gear and perks are added ---- */
-const gear=s=>p.gear[s]>=0?GEAR[p.gear[s]]:null;
+const gear=s=>s==='hat'&&cursed('shame')?SHAME:p.gear[s]>=0?GEAR[p.gear[s]]:null;
 function stat(k){let v=p.k[k]||0;for(const s of['weapon','hat','boots','trinket']){const g=gear(s);if(g&&g[k]!==undefined&&!(s==='weapon'&&['dmg','rate','reach'].includes(k)))v+=g[k]}return v}
-const maxHp=()=>60+stat('hp')+(p.lv-1)*6,wpn=()=>gear('weapon')||GEAR[0],dmgOf=()=>wpn().dmg*(1+Math.min(8,G.floor-1)*.12)+stat('dmg')+(p.lv-1)*1.2,rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
+const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6)*(cursed('weak')?.8:1)),wpn=()=>gear('weapon')||GEAR[0],dmgOf=()=>(wpn().dmg*(1+Math.min(8,G.floor-1)*.12)+stat('dmg')+(p.lv-1)*1.2)*(cursed('soft')?.8:1),rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
 
 /* ---- building a floor: twelve rooms in a tree, plus one shortcut ---- */
 const EXIT=()=>G.floor===3?'Look at the door':'Take the stairs';
@@ -66,7 +66,7 @@ function move(e,dx,dy){let hit=false;if(dx){if(!blocked(e,e.x+dx,e.y))e.x+=dx;el
 const KIND={dummy:{hp:999,sp:0,dmg:0,xp:0,c:0,w:6,h:5},mould:{hp:27,sp:29,dmg:11,xp:5,c:2,w:5,h:4},rat:{hp:20,sp:48,dmg:10,xp:5,c:2,w:6,h:4},permit:{hp:15,sp:42,dmg:8,xp:4,c:1,w:5,h:5,fly:1},handy:{hp:24,sp:32,dmg:10,xp:7,c:3,w:5,h:5},mimic:{hp:85,sp:54,dmg:17,xp:14,c:12,w:6,h:5},boiler:{hp:400,sp:23,dmg:16,xp:45,c:25,w:12,h:10,boss:1},lord:{hp:980,sp:30,dmg:20,xp:90,c:60,w:11,h:10,boss:1}};
 /* how much harder each floor hits, and how much it takes to put things down */
 /* and she goes a little easier on you each time you die on a floor */
-const PITY=()=>Math.max(.6,1-(G.fd|0)*.08),TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*([1,1.9,2.9,4.1,5.6,7,8.6][G.floor-1]||8.6+(G.floor-7)*2),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*([1,1.4,1.85,2.4,2.8,3.1,3.4][G.floor-1]||3.4+(G.floor-7)*.5);
+const PITY=()=>Math.max(.6,1-Math.max(0,(G.fd|0)-2)*.08),TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*([1,1.9,2.9,4.1,5.6,7,8.6][G.floor-1]||8.6+(G.floor-7)*2),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*([1,1.4,1.85,2.4,2.8,3.1,3.4][G.floor-1]||3.4+(G.floor-7)*.5);
 function spawn(k,x,y,wait=.7){if(FOES[k]&&!G.met_.includes(k)){G.met_.push(k);radio(FOES[k][1])}const b=KIND[k],f=TOUGH(),e={k,...b,max:b.hp*f,hp:b.hp*f,dmg:Math.round(b.dmg*MEAN()),x,y,vx:0,vy:0,t:R()*2,wait,stun:0,flash:0,a:0,f:0,face:1,st:'',n:0};ents.push(e);poof(x,y,'#fff6dc',8);return e}
 function poof(x,y,c,n=8,s=60){for(let i=0;i<n;i++){const a=R()*6.28,v=s*(.3+R());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.25+R()*.35,c,z:R()<.4?2:1})}}
 const word=(x,y,t,c='#fff')=>texts.push({x,y,t:String(t),c,l:.8});
@@ -104,10 +104,6 @@ function gainXp(n){p.xp+=n;while(p.xp>=need()){p.xp-=need();p.lv++;p.hp=Math.min
 function addView(n){n=Math.round(n*(1+stat('view')));G.view+=n;const S=[9000,22000,45000,90000,150000];while(G.spons<S.length&&G.view>S[G.spons]){G.spons++;addBox(3);bark('A SPONSOR likes you! Box sent. They make drain cleaner. Do not read the label.')}}
 function addBox(t){G.boxes.push(t);G.boxes.sort((a,b)=>b-a)}
 function cite(k){if(G.cites.includes(k))return;if(lockdown()){G.held??=[];if(!G.held.includes(k))G.held.push(k);return}G.cites.push(k);const c=CITE[k];addBox(c[2]);SFX.cite();queue.push({cite:1,t:c[0],d:c[1],b:c[2]});addView(150)}
-function die(why){SFX.dead();buzz('dead');mode='dead';play('');poof(p.x,p.y-6,'#ff5470',30,120);shake=8;G.deaths++;G.fd=(G.fd|0)+1;const lost=Math.floor(p.coin*.3),first=!G.cites.includes('die');
-  setTimeout(()=>{panel(`<h2>${why==='time'?'The floor collapsed':'You died'}</h2><p class="brenda">${why==='time'?'You are now between floors. You are the insulation.':pick(['That was avoidable. I have it from six angles.','Dead. On camera. In THAT hat.','He\'s down! Please hold while I pretend not to be upset.','Contestant down! His van is still running, you know.'])}</p><p>Brenda can bring you back ${G.safe?'in the safe room':'where you came in'}. It costs ${lost} coins, and she'd like you not to mention it.</p>${G.fd<6?'<p class="hint">She has also made everything on this floor a little weaker. She says she has not.</p>':''}<button id="again" class="go">Get back up</button><button id="quitrun">Give up this run</button>`);
-    $('again').onclick=()=>{SFX.tap();p.coin-=lost;G.time=why==='time'?300:Math.max(G.time,120);closePanel();begin();if(first)cite('die')};
-    $('quitrun').onclick=()=>{SFX.tap();store.del('run');title()}},900)}
 
 /* ---- saving: whenever a room is cleared or a safe room is entered ---- */
 function checkpoint(){if(roomAt(p.x,p.y)?.type==='safe'&&!lockdown())G.safe=1;store.set('run',{G,p})}
@@ -141,7 +137,7 @@ function update(dt){tm+=dt;const m=roomAt(p.x,p.y);
   if(still>20&&!training()&&!m?.type.startsWith('safe')&&lock<0){still=-60;bark(BARK.idle[R()*2|0]);cite('idle')}
   const q=act();if(inp.atk){if(q&&!p.held){use(q);p.held=true;return}p.held=true;if(p.cd<=0&&p.roll<=0&&!q)doAttack()}else p.held=false;
   magic(dt);if(mode!=='play')return;
-  if(inp.goat&&p.gcd<=0&&!(p.ride>0)){inp.goat=false;const e=near(p.x,p.y,150);goat.ch=.55;goat.hit=[];goat.d=e?Math.atan2(e.y-goat.y,e.x-goat.x):p.dir;p.gmax=p.gcd=7/(1+stat('goat'));SFX.goat()}inp.goat=false;
+  if(inp.goat&&p.gcd<=0&&!(p.ride>0)){inp.goat=false;const e=near(p.x,p.y,150);goat.ch=.55;goat.hit=[];goat.d=e?Math.atan2(e.y-goat.y,e.x-goat.x):p.dir;p.gmax=p.gcd=7/(1+stat('goat'))*(cursed('strike')?2:1);SFX.goat()}inp.goat=false;
   if(inp.pot){inp.pot=false;if(p.pot>0&&p.hp<maxHp()){p.pot--;heal(POT());SFX.heal();poof(p.x,p.y-8,'#7fe0a0',12)}else SFX.no()}inp.roll=false;
   /* rebar */
   const spk=(tm%2.4)>1.3;if(spk&&!G.spk)G.spk=1;if(at(p.x,p.y+3)===4&&spk&&p.roll<=0&&hitMe(Math.round(TH().hazd*(1+(G.floor-1)*.3)),p.dir+3.14)&&CITE[TH().haz])cite(TH().haz);p.lx=(p.x-(p.ox??p.x))/dt/20;p.ly=(p.y-(p.oy??p.y))/dt/20;p.ox=p.x;p.oy=p.y;zoneStep(dt);beamStep(dt);if(mode==='play')cueStep(dt);if(mode!=='play')return;
@@ -154,8 +150,8 @@ function update(dt){tm+=dt;const m=roomAt(p.x,p.y);
     else if(b.foam&&Math.abs(b.x-p.x)<12&&Math.abs(b.y-(p.y-3))<13){if(p.roll>0&&!b.ok){b.ok=1;p.dodge++;word(p.x,p.y-22,'THROUGH!','#5cf2c2')}else if(!b.ok&&Math.abs(b.x-p.x)<6&&Math.abs(b.y-(p.y-3))<8){b.l=0;word(p.x,p.y-22,'BOP','#ffd23c');SFX.tap()}}
     else if(!b.foam&&Math.abs(b.x-p.x)<6&&Math.abs(b.y-(p.y-3))<8&&p.inv<=0){hitMe(b.d,Math.atan2(b.vy,b.vx)+(b.pull?Math.PI:0));if(b.pull&&mode==='play'){p.kx*=3;p.ky*=3}b.l=0}}
   shots=shots.filter(b=>b.l>0);
-  for(const d of drops){d.l+=dt;if(d.l<14)ride(d,dt);d.vx*=.9;d.vy*=.9;if(!solid(d.x+d.vx*dt,d.y+d.vy*dt,d)){d.x+=d.vx*dt;d.y+=d.vy*dt}const v=Math.hypot(d.x-p.x,d.y-p.y);if(d.l>.35&&v<34&&d.k!=='key'){d.x+=(p.x-d.x)*dt*7;d.y+=(p.y-d.y)*dt*7}
-    if(d.l>.3&&v<11){if(d.k==='heart'&&p.hp>=maxHp()&&d.l<8)continue;d.got=1;if(d.k==='coin'){p.coin+=d.v;SFX.coin();if(p.coin>=150)cite('rich')}else if(d.k==='heart'){heal(15);SFX.heal()}else if(d.k==='battery'){G.batt=(G.batt|0)+1;SFX.box();bark(G.batt<3?`A battery! That is ${G.batt} of 3 for Ana.`:'That is all three! Ana is in the green room.')}else if(d.k==='memo'){readMemo(G.memos++)}else if(d.k==='key'){G.key=1;SFX.box();bark(TH().keyT);checkpoint()}}}
+  for(const d of drops){d.l+=dt;if(d.l<14&&d.k!=='sack')ride(d,dt);d.vx*=.9;d.vy*=.9;if(!solid(d.x+d.vx*dt,d.y+d.vy*dt,d)){d.x+=d.vx*dt;d.y+=d.vy*dt}const v=Math.hypot(d.x-p.x,d.y-p.y);if(d.l>.35&&v<34&&d.k!=='key'){d.x+=(p.x-d.x)*dt*7;d.y+=(p.y-d.y)*dt*7}
+    if(d.l>.3&&v<11){if(d.k==='heart'&&p.hp>=maxHp()&&d.l<8)continue;d.got=1;if(d.k==='coin'){p.coin+=d.v;SFX.coin();if(p.coin>=150)cite('rich')}else if(d.k==='sack'){p.coin+=d.v;G.grave=null;SFX.box();word(p.x,p.y-22,'+'+d.v+' COINS','#ffd23c');bark('You got your coins back! I had already spent them. This is awkward.')}else if(d.k==='heart'){heal(15);SFX.heal()}else if(d.k==='battery'){G.batt=(G.batt|0)+1;SFX.box();bark(G.batt<3?`A battery! That is ${G.batt} of 3 for Ana.`:'That is all three! Ana is in the green room.')}else if(d.k==='memo'){readMemo(G.memos++)}else if(d.k==='key'){G.key=1;SFX.box();bark(TH().keyT);checkpoint()}}}
   drops=drops.filter(d=>!d.got);
   if(p.pick>0&&lock<0&&mode==='play'&&!shots.length)levelUp()}
 /* walking slides round corners so doorways are easy to hit */

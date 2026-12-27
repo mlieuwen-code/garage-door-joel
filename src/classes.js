@@ -21,7 +21,7 @@ const CLASS={
 CITE.magic=['Unlicensed electrical work','You did MAGIC! With no permit! I have reported you to myself and I am letting you off.',1];
 MOVES.push(['sp_wizard','Magic','Once you are through P2 you pick a class and get a spell. It uses mana, the blue bar. Mana fills up by itself, and faster when you hit things. On floor 6 you specialise and the spell gets nastier.']);
 const MPERKS=[['Second battery','+30 mana',p=>{p.k.mp=(p.k.mp||0)+30;p.mp+=30}],['Static build-up','Mana comes back 25% faster',p=>p.k.mreg=(p.k.mreg||0)+.25],['Overvoltage','Spells hit 20% harder',p=>p.k.pow=(p.k.pow||0)+.2]];
-const maxMp=()=>100+stat('mp'),power=()=>((14+p.lv*3)*(1+Math.min(8,G.floor-1)*.12)+stat('dmg'))*(1+stat('pow'));
+const maxMp=()=>Math.round((100+stat('mp'))*(cursed('power')?.67:1)),power=()=>((14+p.lv*3)*(1+Math.min(8,G.floor-1)*.12)+stat('dmg'))*(1+stat('pow'))*(cursed('soft')?.8:1);
 let fx=[];
 
 /* ---- choosing ---- */
