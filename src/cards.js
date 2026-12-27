@@ -10,14 +10,14 @@ const toBag=y=>()=>{mode='play';bag();$('pin').scrollTop=y},here=()=>$('pin').sc
 /* gear, held up against what he has on now */
 const STATS=[['hp','Health',v=>'+'+v,1],['def','Damage taken',v=>'-'+v,1],['dmg','Damage',v=>'+'+v,1],['crit','Critical hits',v=>'+'+pct(v),1],['rate','Attack speed',v=>'+'+pct(v),1],['reach','Reach',v=>'+'+v,1],['sp','Walking speed',v=>'+'+pct(v/78),1],['goat','Goat comes back',v=>pct(v)+' sooner',1],['dash','Roll comes back',v=>pct(v)+' sooner',1],['view','Viewers',v=>'+'+pct(v),1]];
 const TAGS={shot:'Shoots',pierce:'Goes through enemies',leech:'Steals a little health with every hit',zap:'Jumps to nearby enemies',dry:'Walk through water at full speed',glow:'Lights up the dark',grip:'Escalators can\'t move you'};
-function gearRows(g){const now=p.gear[g.s]>=0?GEAR[p.gear[g.s]]:null,same=now===g,cmp=(a,b)=>same||Math.abs(a-b)<.001?0:a>b?1:-1;
+function gearRows(g){const now=p.gear[g.s]>=0?GE(p.gear[g.s]):null,same=now===g,cmp=(a,b)=>same||Math.abs(a-b)<.001?0:a>b?1:-1;
   if(g.s==='weapon'){const hit=w=>(w.dmg*(1+Math.min(8,G.floor-1)*.12)+stat('dmg')+(p.lv-1)*1.2)*(cursed('soft')?.8:1),sp=w=>(1+stat('rate'))/w.rate,n=now||GEAR[0];
     return[['Damage a hit',Math.round(hit(g)),cmp(Math.round(hit(g)),Math.round(hit(n)))],['Hits a second',one(sp(g)),cmp(sp(g),sp(n))],['Damage a second',Math.round(hit(g)*sp(g)),cmp(Math.round(hit(g)*sp(g)),Math.round(hit(n)*sp(n)))],['Reach',g.shot?'Across the room':(g.reach||0)<19?'Short':g.reach<25?'Medium':'Long',0],['Shoves them back',g.kb<70?'A bit':g.kb<150?'Yes':'A lot',0]]}
   return STATS.filter(([k])=>g[k]||(!same&&now&&now[k])).map(([k,n,f])=>[n,g[k]?f(g[k]):'None',cmp(g[k]||0,now?.[k]||0)])}
 const KINDS={weapon:'Weapon',hat:'Head',boots:'Feet',trinket:'Pocket'};
-const gearCard=g=>({kind:KINDS[g.s],rank:RARE[g.q],r:g.q,pic:icon(g,128),name:g.n,joke:g.d,rows:gearRows(g),tags:Object.keys(TAGS).filter(k=>g[k]).map(k=>TAGS[k])});
-function wornNote(g){const n=p.gear[g.s]>=0?GEAR[p.gear[g.s]]:null;return n===g?(g.s==='weapon'?'You\'re using this now.':'You\'re wearing this now.'):n?`Compared with your ${n.n}.`:'You have nothing on there now.'}
-function showGear(i,y,back=toBag(y),bt='Back to the bag'){SFX.tap();const g=GEAR[i],on=p.gear[g.s]===i;cardUp({...gearCard(g),note:wornNote(g)+(g.s==='hat'&&cursed('shame')?' Hats do nothing while you wear the cone of shame.':''),back,backText:bt,btns:on?(g.s==='weapon'?[]:[{t:'Take it off',f:()=>{p.gear[g.s]=-1;p.hp=Math.min(p.hp,maxHp());SFX.open();back()}}]):[{t:g.s==='weapon'?'Use it':'Wear it',go:1,f:()=>{equip(i);back()}}]})}
+const gearCard=g=>({kind:KINDS[g.s],rank:RARE[g.q],r:g.q,pic:icon(g,128),name:g.n,joke:g.d,rows:gearRows(g),tags:[...Object.keys(TAGS).filter(k=>g[k]).map(k=>TAGS[k]),...(g.mod?[`${MOD[g.mod].n}. ${MOD[g.mod].d}`]:[])]});
+function wornNote(g){const n=p.gear[g.s]>=0?GE(p.gear[g.s]):null;return n===g?(g.s==='weapon'?'You\'re using this now.':'You\'re wearing this now.'):n?`Compared with your ${n.n}.`:'You have nothing on there now.'}
+function showGear(i,y,back=toBag(y),bt='Back to the bag'){SFX.tap();const g=GE(i),on=p.gear[g.s]===i;cardUp({...gearCard(g),note:wornNote(g)+(g.s==='hat'&&cursed('shame')?' Hats do nothing while you wear the cone of shame.':''),back,backText:bt,btns:on?(g.s==='weapon'?[]:[{t:'Take it off',f:()=>{p.gear[g.s]=-1;p.hp=Math.min(p.hp,maxHp());SFX.open();back()}}]):[{t:g.s==='weapon'?'Use it':'Wear it',go:1,f:()=>{equip(i);back()}}]})}
 
 /* spell books, class and Joel himself */
 const SPELLN={oil:m=>[['Damage, twice a second',Math.round(power()*.22*m)],['Lasts','6 seconds']],time:m=>[['Stops everything for',one(3+(m-1)*2.6)+' seconds'],['Bosses stop for',one(1.5+(m-1)*2.6)+' seconds']],step:m=>[['Damage where you land',Math.round(power()*.8*m)]],heal:m=>[['Health back',Math.round(maxHp()*(.33+(m-1)*.32))]],tools:m=>[['Damage a hit',Math.round(power()*.42*m)],['Lasts','8 seconds']],duck:m=>[['Ducks at once',2+Math.round(m*1.3)],['Damage to a boss',Math.round(power()*1.4*m)]],fire:m=>[['Damage a flame',Math.round(power()*.75*m)],['Flames','7']],magnet:m=>[['Damage to the pile',Math.round(power()*1.1*m)]]};
@@ -35,7 +35,7 @@ function showCite(k,y){SFX.tap();const c=CITE[k];cardUp({kind:'Citation',rank:TI
 /* a box straight out of the vending machine opens right away, then you're back at the machine */
 let shopBox=false;
 function boughtBox(t){G.boxes.unshift(t);shopBox=true;checkpoint();openBoxes()}
-function gearPrize(i,c){const g=GEAR[i];cardUp({...gearCard(g),note:(c?`And ${c} coins. `:'')+wornNote(g),back:nextBox,backText:'Put it in the bag',btns:[{t:g.s==='weapon'?'Use it':'Wear it',go:1,f:()=>{equip(i);nextBox()}}]})}
+function gearPrize(i,c){const g=GE(i);cardUp({...gearCard(g),note:(c?`And ${c} coins. `:'')+wornNote(g),back:nextBox,backText:'Put it in the bag',btns:[{t:g.s==='weapon'?'Use it':'Wear it',go:1,f:()=>{equip(i);nextBox()}}]})}
 const moreText=()=>shopBox?'Back to the machine':G.boxes.length?'Next box':'Done';
 
 /* ---- the vending machine: tap a thing to see its card, then buy it ---- */
@@ -46,7 +46,8 @@ function stock(){const books=p.cls?Object.keys(BOOK).filter(k=>lvOf(k)<3):[],L=G
   {id:'goat',n:'Goat snacks',s:lvl(G.goatn,'Goat recharges 20% faster for good',n=>`Goat recharges ${n*20}% faster so far. Next: 20% more`),c:60+20*(G.goatn|0),i:'b_hay',j:'"I will accept this. I will not say thank you."',lv:G.goatn|0,rows:[['Level now',G.goatn|0],['From snacks so far',`${(G.goatn|0)*20}% faster`],['Goat comes back in',one(7/(1+stat('goat')))+' seconds'],['After the next one',one(7/(1.2+stat('goat')))+' seconds']],buy:()=>{p.k.goat+=.2;G.goatn=(G.goatn|0)+1}},
   {id:'sharp',n:'Sharpening',s:lvl(G.sharp,'+2 damage for good',n=>`+${n*2} damage so far. Next: 2 more`),c:60+40*(G.sharp|0),i:'b_grinder',j:'Works on everything. Even the plunger.',lv:G.sharp|0,rows:[['Level now',G.sharp|0],['From sharpening so far',`+${(G.sharp|0)*2}`],['Damage a hit',Math.round(dmgOf())],['After the next one',Math.round(dmgOf()+2*(cursed('soft')?.8:1))]],buy:()=>{p.k.dmg+=2;G.sharp=(G.sharp|0)+1}},
   ...(books.length?[{id:'book',n:'Spell book',s:'One you don\'t have, or a stronger copy of one you do',c:80+25*G.floor,i:'b_bk_step',j:'The machine would like you to read more.',rows:[['Spells you know',`${Object.keys(BOOK).filter(lvOf).length} of ${Object.keys(BOOK).length}`]],buy:()=>{const n=books.filter(k=>!lvOf(k));shopBox=true;bookPrize(pick(n.length?n:books));checkpoint()},away:1}]:[]),
-  ...(L.length?[{id:'gear',n:'From under the counter',s:'One piece of gear you don\'t have. No peeking',c:90+30*G.floor,i:'box3',j:'It isn\'t on the menu. You didn\'t see it.',rows:[['Gear you could get',L.length]],buy:()=>{const i=pick(L);p.bag.push(i);shopBox=true;gearPrize(i);checkpoint()},away:1}]:[])]}
+  ...(L.length?[{id:'gear',n:'From under the counter',s:'One piece of gear you don\'t have. No peeking',c:90+30*G.floor,i:'box3',j:'It isn\'t on the menu. You didn\'t see it.',rows:[['Gear you could get',L.length]],buy:()=>{const i=pick(L);p.bag.push(i);shopBox=true;gearPrize(i);checkpoint()},away:1}]:[]),
+  {id:'scrap',n:'Bag of scrap',s:`Ten bits for the workbench. You have ${p.scrap|0}`,c:50,i:'b_scrap',j:'Swept up from under the machine.',rows:[['In the bag',10],['You have',p.scrap|0]],buy:()=>p.scrap=(p.scrap|0)+10}]}
 function shop(msg='',y=0){mode='menu';shopBox=false;const S=stock();
   panel(`<h2>Vending machine</h2><p class="gold">${img('coin',22)} ${p.coin} coins</p><p class="hint">Tap a thing to see what it does.</p><div class="list">${S.map((s,i)=>`<button data-i="${i}" class="${p.coin<s.c?'poor':''}">${img(s.i,40)}<span><b>${s.n}</b><small>${s.s}</small></span><em>${s.c}</em></button>`).join('')}</div><p class="hint" role="status">${msg||'It hums. It knows your name.'}</p>${closer}`);onClose();$('pin').scrollTop=y;
   $('pin').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{SFX.tap();shopCard(S[b.dataset.i].id,here())})}
@@ -66,5 +67,5 @@ function pauseMenu(y=0){if(mode!=='play')return;mode='menu';letGo();SFX.tap();co
   $('close').onclick=()=>{SFX.tap();closePanel()};$('pbag').onclick=()=>{mode='play';bag()};$('pgd').onclick=()=>guide(0,()=>{mode='play';pauseMenu()});
   $('thb').onclick=()=>{steer(document.body.classList.contains('rsteer')?'left':'right');again()};$('snd').onclick=()=>{mute(!muted);store.set('mute',muted);again()};
   if($('bzz')){if(canTick)$('bzz').append(tickLabel('tick'));$('bzz').onclick=()=>{buzzOn=!buzzOn;store.set('buzz',buzzOn);tickers();buzz('hurt');SFX.tap();setTimeout(again,60)}}
-  $('leave').onclick=()=>{SFX.tap();store.set('run',{G,p});title()}}
+  $('leave').onclick=()=>{SFX.tap();stopRange(1);store.set('run',{G,p});title()}}
 $('pause').onclick=()=>pauseMenu();

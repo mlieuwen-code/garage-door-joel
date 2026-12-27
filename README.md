@@ -38,6 +38,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `death.js` | What happens when Joel dies |
 | `books.js` | Spell books |
 | `cards.js` | Item, spell and monster cards, and the vending machine |
+| `bench.js` | The workbench, scrap, weapon parts, blueprints, writing your own spell and the practice range |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
