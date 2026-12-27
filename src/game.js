@@ -109,7 +109,7 @@ function cite(k){if(G.cites.includes(k))return;if(lockdown()){G.held??=[];if(!G.
 function checkpoint(){if(roomAt(p.x,p.y)?.type==='safe'&&!lockdown())G.safe=1;store.set('run',{G,p})}
 
 /* ---- walking, rolling, swinging ---- */
-const inp={x:0,y:0,atk:false,roll:false,goat:false,pot:false,mag:false};
+const inp={x:0,y:0,atk:false,roll:false,goat:false,pot:false,mag:false,bk:false};
 function near(x,y,r,f){let b=null,d=r;for(const e of ents)if(!e.dead&&e.wait<=0&&(!f||f(e))){const q=Math.hypot(e.x-x,e.y-y)-(e.w-5);if(q<d){d=q;b=e}}return b}
 function doAttack(){const w=wpn(),reach=(w.reach||0)+stat('reach')*(w.shot?0:1);const t=near(p.x,p.y,w.shot?130:reach+30);if(t)p.dir=Math.atan2(t.y-4-p.y,t.x-p.x);p.cd=rateOf();p.sw=.16;p.swd=p.dir;
   const c=Math.cos(p.dir),s=Math.sin(p.dir);p.look=Math.abs(c)>Math.abs(s)?'s':s>0?'d':'u';if(Math.abs(c)>.1)p.flip=c<0;
@@ -140,13 +140,13 @@ function update(dt){tm+=dt;const m=roomAt(p.x,p.y);
   if(inp.goat&&p.gcd<=0&&!(p.ride>0)){inp.goat=false;const e=near(p.x,p.y,150);goat.ch=.55;goat.hit=[];goat.d=e?Math.atan2(e.y-goat.y,e.x-goat.x):p.dir;p.gmax=p.gcd=7/(1+stat('goat'))*(cursed('strike')?2:1);SFX.goat()}inp.goat=false;
   if(inp.pot){inp.pot=false;if(p.pot>0&&p.hp<maxHp()){p.pot--;heal(POT());SFX.heal();poof(p.x,p.y-8,'#7fe0a0',12)}else SFX.no()}inp.roll=false;
   /* rebar */
-  const spk=(tm%2.4)>1.3;if(spk&&!G.spk)G.spk=1;if(at(p.x,p.y+3)===4&&spk&&p.roll<=0&&hitMe(Math.round(TH().hazd*(1+(G.floor-1)*.3)),p.dir+3.14)&&CITE[TH().haz])cite(TH().haz);p.lx=(p.x-(p.ox??p.x))/dt/20;p.ly=(p.y-(p.oy??p.y))/dt/20;p.ox=p.x;p.oy=p.y;zoneStep(dt);beamStep(dt);if(mode==='play')cueStep(dt);if(mode!=='play')return;
+  const spk=(tm%2.4)>1.3;if(spk&&!G.spk)G.spk=1;if(at(p.x,p.y+3)===4&&spk&&p.roll<=0&&hitMe(Math.round(TH().hazd*(1+(G.floor-1)*.3)),p.dir+3.14)&&CITE[TH().haz])cite(TH().haz);p.lx=(p.x-(p.ox??p.x))/dt/20;p.ly=(p.y-(p.oy??p.y))/dt/20;p.ox=p.x;p.oy=p.y;if(!stopT){zoneStep(dt);beamStep(dt)}if(mode==='play')cueStep(dt);if(mode!=='play')return;
   if(((tm-dt)%2.4)<=1.3&&spk&&grid.length&&m?.type==='fight')SFX.spike();
   if(m&&m.c!==cur){const ix=p.x/T-m.x,iy=p.y/T-m.y;if(ix>1.6&&iy>1.7&&ix<RW-1.6&&iy<RH-1.5)enterRoom(m)}
   if(mode!=='play')return;
-  goatStep(dt);for(const e of ents)foe(e,dt);ents=ents.filter(e=>!e.dead);if(lock>=0&&!ents.length&&mode==='play'){if(rooms[lock].type==='fight'&&wave>0){wave--;horde(rooms[lock]);SFX.gate();bark(pick(BARK.wave))}else clearRoom()}
-  for(const b of shots){b.l-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.curve){const a=Math.atan2(b.vy,b.vx)+b.curve*dt,v=Math.hypot(b.vx,b.vy);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v}if(solid(b.x,b.y+(b.mine?4:2),b)){b.l=0;poof(b.x,b.y,'#fff6dc',3)}
-    if(b.mine){for(const e of ents)if(!e.dead&&!b.hit.includes(e)&&Math.abs(e.x-b.x)<e.w+4&&Math.abs(e.y-4-b.y)<e.h+7){b.hit.push(e);hurt(e,b.d,Math.atan2(b.vy,b.vx),wpn().kb,'me');if(!b.pierce)b.l=0}for(const c of[...props])if((c.k==='crate'||c.k==='gift'||c.k==='server')&&Math.abs(c.x-b.x)<9&&Math.abs(c.y-b.y)<9){smash(c);if(!b.pierce)b.l=0}}
+  goatStep(dt);for(const e of ents)if(held3(e))e.flash=Math.max(0,e.flash-dt);else if(e.quack)quackStep(e,dt);else foe(e,dt);ents=ents.filter(e=>!e.dead);if(lock>=0&&!ents.length&&mode==='play'){if(rooms[lock].type==='fight'&&wave>0){wave--;horde(rooms[lock]);SFX.gate();bark(pick(BARK.wave))}else clearRoom()}
+  for(const b of shots){if(stopT>0&&!b.mine)continue;b.l-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.curve){const a=Math.atan2(b.vy,b.vx)+b.curve*dt,v=Math.hypot(b.vx,b.vy);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v}if(solid(b.x,b.y+(b.mine?4:2),b)){b.l=0;poof(b.x,b.y,'#fff6dc',3)}
+    if(b.mine){for(const e of ents)if(!e.dead&&!b.hit.includes(e)&&Math.abs(e.x-b.x)<e.w+4&&Math.abs(e.y-4-b.y)<e.h+7){b.hit.push(e);hurt(e,b.d,Math.atan2(b.vy,b.vx),wpn().kb,b.spell?'spell':'me');if(!b.pierce)b.l=0}for(const c of[...props])if((c.k==='crate'||c.k==='gift'||c.k==='server')&&Math.abs(c.x-b.x)<9&&Math.abs(c.y-b.y)<9){smash(c);if(!b.pierce)b.l=0}}
     else if(b.foam&&Math.abs(b.x-p.x)<12&&Math.abs(b.y-(p.y-3))<13){if(p.roll>0&&!b.ok){b.ok=1;p.dodge++;word(p.x,p.y-22,'THROUGH!','#5cf2c2')}else if(!b.ok&&Math.abs(b.x-p.x)<6&&Math.abs(b.y-(p.y-3))<8){b.l=0;word(p.x,p.y-22,'BOP','#ffd23c');SFX.tap()}}
     else if(!b.foam&&Math.abs(b.x-p.x)<6&&Math.abs(b.y-(p.y-3))<8&&p.inv<=0){hitMe(b.d,Math.atan2(b.vy,b.vx)+(b.pull?Math.PI:0));if(b.pull&&mode==='play'){p.kx*=3;p.ky*=3}b.l=0}}
   shots=shots.filter(b=>b.l>0);
@@ -167,7 +167,7 @@ function goatStep(dt){const g=goat;g.t+=dt;if(g.ch>0){g.ch-=dt;const nx=g.x+Math
 function fire(e,a,v,d,o={}){shots.push({x:e.x+Math.cos(a)*(e.w),y:e.y-4+Math.sin(a)*(e.h),vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:4,d,k:'nail',...o})}
 function foe(e,dt){if(e.dead)return;if(e.k==='dummy'){e.flash=Math.max(0,e.flash-dt);e.wait=0;e.stun=Math.max(0,e.stun-dt);e.f=0;return}e.flash=Math.max(0,e.flash-dt);if(e.wait>0){e.wait-=dt;return}e.t+=dt;e.f+=dt;const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx);
   e.vx*=.86;e.vy*=.86;let mx=0,my=0;if(e.stun>0){e.stun-=dt;move(e,e.vx*dt,e.vy*dt);return}
-  if(!e.fly&&!e.boss)ride(e,dt);const c={dx,dy,d,a,mx:0,my:0};if(e.boss){bossStep(e,dt,c)}else AI[e.ai]?.(e,dt,c);if(e.dead||mode!=='play')return;mx=c.mx;my=c.my;if(e.void>0){mx*=.75;my*=.75}
+  if(!e.fly&&!e.boss)ride(e,dt);const c={dx,dy,d,a,mx:0,my:0};if(e.boss){bossStep(e,dt,c)}else AI[e.ai]?.(e,dt,c);if(e.dead||mode!=='play')return;mx=c.mx;my=c.my;if(e.void>0){mx*=.75;my*=.75}if(e.slip>0){e.slip-=dt;mx*=.3;my*=.3}
   if(Math.abs(dx)>2)e.face=dx<0?-1:1;e.mv=mx||my;
   if(!e.boss)for(const o of ents)if(o!==e&&!o.dead){const q=dist(e,o);if(q<11&&q>0){mx+=(e.x-o.x)/q*30;my+=(e.y-o.y)/q*30}}
   /* step round pillars instead of leaning on them */
@@ -197,7 +197,7 @@ function draw(dt){const m=roomAt(p.x,p.y)||rooms[cur],touch=document.body.classL
   /* what the bosses are about to do */
   for(const e of ents){if(e.boss&&e.st==='rush'&&e.n>0){X.save();X.translate(e.x,e.y);X.rotate(e.a);X.fillStyle=(tm*12|0)%2?'#ff547055':'#ff547030';X.fillRect(0,-11,150,22);X.restore()}if(e.boss&&(e.st==='slam'||e.st==='ring'||e.st==='spin'&&e.sa===undefined)){X.strokeStyle=(tm*12|0)%2?'#ff5470':'#ffd23c';X.lineWidth=2;X.beginPath();X.ellipse(e.x,e.y+8,26,17,0,0,7);X.stroke()}}
   for(const z of zones)if(!z.up){const k=clamp(1-z.t,0,1);X.fillStyle='#ff547033';X.beginPath();X.ellipse(z.x,z.y,z.r,z.r*.7,0,0,7);X.fill();X.fillStyle='#ff547077';X.beginPath();X.ellipse(z.x,z.y,z.r*k,z.r*.7*k,0,0,7);X.fill();X.strokeStyle='#ff5470';X.lineWidth=1;X.beginPath();X.ellipse(z.x,z.y,z.r,z.r*.7,0,0,7);X.stroke()}
-  beamDraw();const L=[];for(const z of zones)if(z.up){const k=clamp((z.t+.5)/.5,0,1);L.push([z.y+4,()=>{const a=ART['z_'+z.k],h=Math.round(a.height*Math.min(1,k*3));X.drawImage(a,0,0,a.width,h,Math.round(z.x-a.width/2),Math.round(z.y+6-h),a.width,h)}])}
+  drawOil();beamDraw();const L=[];for(const z of zones)if(z.up){const k=clamp((z.t+.5)/.5,0,1);L.push([z.y+4,()=>{const a=ART['z_'+z.k],h=Math.round(a.height*Math.min(1,k*3));X.drawImage(a,0,0,a.width,h,Math.round(z.x-a.width/2),Math.round(z.y+6-h),a.width,h)}])}
   for(const q of props)if(vis(q.x,q.y))L.push([q.y+(q.k==='stairs'?-40:7),()=>{if(q.k==='stairs'){put(G.floor===3?'bigdoor':'stairs',q.x,q.y+8);return}const n={crate:'crate',gift:'crate',toad:'toad'+(tm%2<1?0:1),vend:'vend',couch:'couch',tv:'tv',ana:'ana'+(tm%3<2.85?0:1),server:'server',sign:'sign',wheel:'wheel',cooler:'cooler',coolerE:'coolerE',boxes:'box'+(G.boxes.length?G.boxes[0]:0)}[q.k];shade(q.x,q.y+8,q.k==='couch'?16:q.k==='vend'?11:7);if(q.k==='gift'){put('crate',q.x,q.y+8);X.fillStyle='#ff5fa8';X.fillRect(q.x-1|0,q.y-7|0,2,14);X.fillRect(q.x-7|0,q.y-1|0,14,2)}else if(q.k==='boxes'){X.fillStyle=INK;X.fillRect(q.x-14|0,q.y-2|0,28,11);X.fillStyle='#7a5038';X.fillRect(q.x-13|0,q.y-1|0,26,4);X.fillStyle='#4f3222';X.fillRect(q.x-13|0,q.y+3|0,26,5);if(G.boxes.length)put(n,q.x,q.y+2+Math.sin(tm*4)*1)}else put(n,q.x+(q.fl&&tm-q.fl<.15?(R()-.5)*3:0),q.y+8,false,q.fl&&tm-q.fl<.08)}]);
   for(const d of drops)L.push([d.y,()=>{const b=Math.abs(Math.sin(d.l*5+d.x))*3;shade(d.x,d.y+4,3);put(d.k==='key'?'key':d.k,d.x,d.y+4-b)}]);
   for(const e of ents)L.push([e.y+8,()=>{if(e.wait>0){X.fillStyle=(tm*14|0)%2?'#ff547088':'#ffd23c88';X.fillRect(e.x-e.w|0,e.y+2|0,e.w*2,4);if(e.wait>.3)return}

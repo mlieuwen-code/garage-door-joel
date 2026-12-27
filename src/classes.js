@@ -31,15 +31,15 @@ function pickClass(){mode='menu';panel(`<h2>Pick a class</h2><p class="hint">You
   $('pin').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SFX.tap();sureClass(b.dataset.c)})}
 function sureClass(k){const c=CLASS[k];panel(`<h2>${c.n}</h2><div class="clsbig">${img(classPic(k),96)}${img('b_sp_'+k,96)}</div><p><b>${c.sp}</b><br>${c.d}</p><p class="gold">${c.g}</p><button id="sign" class="go">Sign the form</button><button id="othr">Look at the others</button>`);
   $('othr').onclick=()=>{SFX.tap();pickClass()};$('sign').onclick=()=>{p.cls=k;c.up();p.hp=maxHp();p.mp=maxMp();SFX.level();magSet();closePanel();checkpoint();poof(p.x,p.y-8,'#b8a4ff',30,110);talk(c.say,()=>radio(document.body.classList.contains('touch')?`Purple button's your spell, kid. ${c.sp}. Watch the blue bar.`:`Press F for your spell, kid. ${c.sp}. Watch the blue bar.`))}}
-function magSet(){const c=p&&p.cls;document.body.classList.toggle('mage',!!c);if(c){$('magi').innerHTML=img(p.sub?'b_su_'+p.sub:'b_sp_'+c,40);$('mag').setAttribute('aria-label','Cast '+CLASS[c].sp)}}
-function magHud(){if(!p.cls)return;const c=CLASS[p.cls].cost;$('mpf').style.width=clamp(p.mp/maxMp()*100,0,100)+'%';$('magcd').style.height=clamp((1-p.mp/c)*100,0,100)+'%';$('mag').classList.toggle('off',p.mp<c)}
+function magSet(){const c=p&&p.cls;document.body.classList.toggle('mage',!!c);document.body.classList.toggle('reader',!!(c&&p.book));if(c&&p.book){$('bki').innerHTML=img('b_bk_'+p.book,36);$('bkb').setAttribute('aria-label','Cast '+BOOK[p.book].sp)}if(c){$('magi').innerHTML=img(p.sub?'b_su_'+p.sub:'b_sp_'+c,40);$('mag').setAttribute('aria-label','Cast '+CLASS[c].sp)}}
+function magHud(){if(!p.cls)return;if(p.book){const c=BOOK[p.book].cost;$('bkcd').style.height=clamp((1-p.mp/c)*100,0,100)+'%';$('bkb').classList.toggle('off',p.mp<c)}const c=CLASS[p.cls].cost;$('mpf').style.width=clamp(p.mp/maxMp()*100,0,100)+'%';$('magcd').style.height=clamp((1-p.mp/c)*100,0,100)+'%';$('mag').classList.toggle('off',p.mp<c)}
 
 /* ---- casting: called every step of the game ---- */
 function magic(dt){for(const e of ents)if(e.void>0)e.void-=dt;if(p.shield>0)p.shield-=dt;
   for(const f of fx){f.t+=dt;f.step?.(f,dt)}fx=fx.filter(f=>f.t<f.l);
-  if(!p.cls){inp.mag=false;if(G.floor>=4&&mode==='play'&&lock<0&&!training()&&tm-(magic.at||0)>.4)classTime();return}
+  if(!p.cls){inp.mag=inp.bk=false;if(G.floor>=4&&mode==='play'&&lock<0&&!training()&&tm-(magic.at||0)>.4)classTime();return}
   if(!p.sub&&G.floor>=6&&mode==='play'&&lock<0&&tm-(magic.at||0)>.4)return subTime();subStep(dt);
-  p.mp=Math.min(maxMp(),(p.mp??maxMp())+dt*5*(1+stat('mreg')));if(!inp.mag)return;inp.mag=false;const c=CLASS[p.cls];if(p.roll>0||p.ride>0)return;
+  p.mp=Math.min(maxMp(),(p.mp??maxMp())+dt*5*(1+stat('mreg')));readBook(dt);if(!inp.mag)return;inp.mag=false;const c=CLASS[p.cls];if(p.roll>0||p.ride>0)return;
   if(p.mp<c.cost){SFX.no();word(p.x,p.y-22,'NOT ENOUGH MANA','#8fb4ff');return}
   if(CAST[p.cls]()===false){SFX.no();word(p.x,p.y-22,'NOBODY TO ZAP','#8fb4ff');return}
   p.mp-=c.cost;G.spells=(G.spells|0)+1;cite('magic');buzz('big')}
@@ -54,7 +54,7 @@ const CAST={
  goat(){const n=near(p.x,p.y,200),a=n?Math.atan2(n.y-p.y,n.x-p.x):p.dir,c=Math.cos(a),s=Math.sin(a);SFX.goat();setTimeout(()=>mode==='play'&&SFX.goat(),160);shake=4;const seen=new Map();
   for(let i=0;i<7;i++){const o=(i-3)*15,b=34+(i%3)*14;fx.push({k:'ghost',x:p.x-c*b-s*o,y:p.y-s*b+c*o,t:0,l:1.15,hit:[],step(f,dt){f.x+=c*270*dt;f.y+=s*270*dt;f.f=c<0;if(R()<.4)bits.push({x:f.x,y:f.y+4,vx:0,vy:-8,t:.3,c:'#cfeeff',z:2});for(const e of hits(f.x,f.y,9))if(!f.hit.includes(e)&&(seen.get(e)||0)<3){f.hit.push(e);seen.set(e,(seen.get(e)||0)+1);daze(e,1);hurt(e,power()*.75,a,150,'goat')}}})}},
  lawyer(){const T=ents.filter(e=>!e.dead&&e.wait<=0);SFX.cite();shake=2;p.shield=5;for(const e of T){e.void=6;word(e.x,e.y-24,'VOID','#ff5470');poof(e.x,e.y-6,'#fbf6e6',6)}for(let i=0;i<16;i++)bits.push({x:p.x,y:p.y-6,vx:Math.cos(i*.39)*120,vy:Math.sin(i*.39)*90,t:.5,c:'#fbf6e6',z:3})}};
-function drawFx(){drawSub();for(const f of fx){if(f.t<0)continue;const k=f.t/f.l,x=Math.round(f.x),y=Math.round(f.y);
+function drawFx(){drawBooks();drawSub();for(const f of fx){if(f.t<0)continue;const k=f.t/f.l,x=Math.round(f.x),y=Math.round(f.y);
   if(f.k==='ring'){for(const[w,c,o]of[[9,'#ffce3a',0],[4,'#fff',4]]){X.strokeStyle=c;X.globalAlpha=1-k;X.lineWidth=w;X.beginPath();X.ellipse(x,y+3,Math.max(1,f.r*Math.sqrt(k)-o),Math.max(1,(f.r*Math.sqrt(k)-o)*.8),0,0,6.3);X.stroke()}X.globalAlpha=1}
   else if(f.k==='zap'){for(const[w,c]of[[5,'#8a6aff'],[2,'#fff6b0']]){X.strokeStyle=c;X.lineWidth=w;X.beginPath();X.moveTo(f.x,f.y);for(let i=1;i<7;i++)X.lineTo(f.x+(f.x2-f.x)*i/7+(R()-.5)*14,f.y+(f.y2-f.y)*i/7+(R()-.5)*14);X.lineTo(f.x2,f.y2);X.stroke()}}
   else if(f.k==='door'){const h=f.t<.42?(1-(f.t/.42)**2)*120:0;shade(x,y+8,h?5+10*(1-h/120):15);if(f.t>.75&&(f.t*24|0)%2)continue;X.drawImage(ART.fallDoor,x-16,Math.round(y+10-24-h))}

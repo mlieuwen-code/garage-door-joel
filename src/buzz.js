@@ -13,5 +13,5 @@ function tickers(){document.body.classList.toggle('nobuzz',!buzzOn)}
 /* the finger lands on a see-through label, iOS turns that into a real click, and the label passes it to its switch */
 function tickLabel(cls){const l=document.createElement('label'),i=document.createElement('input');l.className=cls;l.setAttribute('aria-hidden','true');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;
   i.addEventListener('click',e=>e.stopPropagation());i.addEventListener('focus',()=>setTimeout(()=>i.blur()));i.addEventListener('change',e=>{i.blur();if(cls==='tickbox'&&!e.isTrusted)tickBox=null});l.append(i);return l}
-if(canTick){for(const id of['atk','goatb','roll','mag'])$(id).append(tickLabel('tick'));tickBox=tickLabel('tickbox');document.body.append(tickBox)}
+if(canTick){for(const id of['atk','goatb','roll','mag','bkb'])$(id).append(tickLabel('tick'));tickBox=tickLabel('tickbox');document.body.append(tickBox)}
 tickers();

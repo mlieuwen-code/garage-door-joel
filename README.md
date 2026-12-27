@@ -14,6 +14,7 @@ Seven floors so far: the stolen garages, a flooded parkade, a blacked-out parkad
 | Goat | Goat button | G |
 | Potion | Potion button | H |
 | Spell (after P2) | Purple button | F |
+| Spell book | Gold button | R |
 | Bag | Bag | I |
 
 ## Changing the game
@@ -35,6 +36,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `classes.js` | Classes, spells and mana |
 | `subs.js` | The eight subclasses |
 | `death.js` | What happens when Joel dies |
+| `books.js` | Spell books |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
