@@ -52,8 +52,8 @@ ART.lift=pic(44,40,r=>{r(0,0,44,40,'#c79a2a');for(let i=0;i<8;i++)r(i*6,0,3,3,IN
 ART.handle=pic(40,52,(r,e)=>{r(17,0,6,30,'#8894a8');r(17,0,2,30,'#dfe6f2');for(let i=0;i<5;i++)r(16,3+i*6,8,2,'#5d6678');r(14,28,12,4,'#5a1424');e(20,41,16,10,'#c9304a');e(20,39,14,7,'#ff5470');e(20,42,9,4.6,INK);r(8,36,8,2,'#ffb0b8')});
 ART.marlo0=pic(16,24,(r,e)=>{r(5,18,2,5,'#e8d0c0');r(9,18,2,5,'#e8d0c0');r(3,9,10,10,'#5cc2b2');r(3,9,10,1,'#a8f0e4');e(8,5.5,4.6,4.6,'#8a5a3c');r(3,1,10,4,'#2a1a14');r(2,3,3,7,'#2a1a14');r(11,3,3,7,'#2a1a14');r(5,5,2,2,INK);r(9,5,2,2,INK);r(6,8,4,1,'#fff');r(10,11,2,2,'#fff')});
 ART.cust0=pic(16,24,(r,e)=>{r(5,18,3,5,'#8a7a5a');r(9,18,3,5,'#8a7a5a');r(3,9,11,10,'#7a9ab8');r(3,9,11,1,'#b8d0e4');e(8,5.5,4.6,4.8,'#e8b08a');r(4,0,8,2,'#c5bacf');r(3,2,2,4,'#c5bacf');r(11,2,2,4,'#c5bacf');r(5,5,2,2,INK);r(9,5,2,2,INK);r(6,8,4,1,'#8f4a3a');r(12,10,3,4,'#fff')});
-ART.pLinda=[big('linda0','#3a2c14',1.5,-12,14)];ART.pDay=[big('sameday0','#1a2430',.95,0,2)];ART.pChair.push(big('chairman0','#2a1420',1.7,0,8));ART.pMarlo=[big('marlo0','#24506a',2.4,0,14)];ART.pCust=[big('cust0','#4a5a3a',2.4,0,14)];
-Object.assign(WHO,{linda:['Linda from Dispatch','pLinda'],day:['Same-Day','pDay'],marlo:['Marlo','pMarlo'],cust:['The customer','pCust']});
+ART.pLinda=[big('linda0','#3a2c14',1.5,-12,14)];ART.pDay=[big('sameday0','#1a2430',.95,0,2)];ART.pChair.push(big('chairman0','#2a1420',1.7,0,8));ART.pMarla=[big('marlo0','#24506a',2.4,0,14)];ART.pCust=[big('cust0','#4a5a3a',2.4,0,14)];
+Object.assign(WHO,{linda:['Linda from Dispatch','pLinda'],day:['Same-Day','pDay'],marlo:['Marla','pMarla'],cust:['The customer','pCust']});
 const tuneUp=k=>{const t=TUNES[k];for(const q of['lead','bass'])t[q]=t[q].map(r=>r.split(' ').map(x=>x==='.'?null:+x));t.dr=t.dr.split(' ')};
 Object.assign(TUNES,{
  works:{bpm:118,base:48,lead:['. . 12 . 12 . . 15 . . 12 . 10 . . .','. . 12 . 12 . . 17 . . 15 . 12 . . .','. . 8 . 8 . . 12 . . 15 . 14 . . .','. . 7 . 11 . . 14 . 17 . . 14 . 11 .'],bass:['0 . . 0 . . 0 . 0 . . 0 3 . 5 .','0 . . 0 . . 0 . 0 . . 0 7 . 5 .','8 . . 8 . . 8 . 8 . . 8 7 . 3 .','7 . . 7 . . 7 . 7 . . 7 5 . 2 .'],dr:'k . h s . h k . k . h s . h s s',lt:'square'},
@@ -87,11 +87,11 @@ Object.assign(TALK,{
  win23:[say('chair','It was only... a door...',1),say('hero','They all are.'),say('chair','My father would have liked you. I always hated that about him.',1),say('brenda','Joel. The handle. It is right there.'),say('goat','It\'s enormous. Why is it so big?'),say('hero','It\'s a big door.')]});
 ASK.push(
  ['What\'s on floors nine to twenty-two?',[say('toad','Things they built and then forgot about. There\'s a ball pit. There\'s one that\'s only ducks. I got as far as nine myself.'),say('hero','What\'s on nine?'),say('toad','Lost property. Anything that falls down the gaps ends up there. They put it on shelves and nobody ever comes for it.')],g=>g.floor===8],
- ['What will you do when we get out?',[say('toad','Find Marlo\'s family. Tell them she hummed right up to the end.'),say('toad','Then floss. I haven\'t had the thumbs for it.')],g=>g.floor>7]);
+ ['What will you do when we get out?',[say('toad','Find Marla\'s family. Tell them she hummed right up to the end.'),say('toad','Then floss. I haven\'t had the thumbs for it.')],g=>g.floor>7]);
 MEMO.push(
  ['Packing instructions, QuorlLift 9000','1. Fold box. 2. Insert opener. 3. Insert manual (one page). 4. Do NOT insert page two. 5. If a customer asks about the red handle, there is no red handle.'],
  ['Dispatch whiteboard','Days since last accident: 10,000. Days since last thank you: 10,000. Somebody has drawn a small sad forklift.'],
- ['Undelivered: parcel for Marlo','To: Marlo Finch, hygienist, last seen floor 6. Contents: one birthday card, signed by a toad. Status: held at Lost Property, floor 9, with addressee.'],
+ ['Undelivered: parcel for Marla','To: Marla Finch, hygienist, last seen floor 6. Contents: one birthday card, signed by a toad. Status: held at Lost Property, floor 9, with addressee.'],
  ['Shipping order, planet Vellum','Units: 4 billion. Gift wrap: yes. Note for the driver: leave in garage. ALWAYS leave in garage.'],
  ['Complaint about the crane','It put a pallet on my car. Then it left a card on the windscreen saying "Sorry we missed you". It did not miss me. That is the complaint.'],
  ['Van logbook, very old','Tuesday: Mrs. Orrel\'s door, stuck. Freed it. She gave me soup. Took the boy along, let him pull the red handle. He laughed and laughed. Good day.'],
