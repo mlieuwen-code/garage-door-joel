@@ -1,6 +1,6 @@
 /* ---------- the same puzzle is harder each time it comes back ----------
    level 0 the first floor you meet it, 1 the next, 2 the one after. on callbacks everything starts at the top */
-const pzLv=(k,f=G.floor)=>f>13&&f<18?(pzMulti?1:2):G.shift?2:Math.min(2,PZBY.slice(1,f).filter(L=>L&&L.includes(k)).length);
+const pzLv=(k,f=G.floor)=>f>13&&f<23?(pzMulti?1:2):G.shift?2:Math.min(2,PZBY.slice(1,f).filter(L=>L&&L.includes(k)).length);
 const PCOL=['#ff5470','#4fa8ff','#ffce3a','#5cf2c2'],PZTAG=['','And it\'s harder this time.','And this is the hard one, kid.'];
 const permsOf=L=>L.length<2?[L]:L.flatMap((x,i)=>permsOf(L.filter((_,j)=>j!==i)).map(q=>[x,...q]));
 /* puzzles have their own dice, so changing one never moves the furniture in the rest of the floor */

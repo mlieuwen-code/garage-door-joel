@@ -67,6 +67,10 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `doll.js` | Joel at the top of the bag, with his gear, perks and buffs |
 | `pranks.js` | Prank calls |
 | `offair.js` | Floors with no cameras: no viewers till the next floor |
+| `under.js` | Floors 18 to 22: whistle, tickets, offers, rewind, helpers, and the pipe puzzle |
+| `underart.js` | Their pictures, rooms, gear and music |
+| `undertalk.js` | Their words, people, jobs and memos |
+| `finale.js` | The last fight, the handle and the ending |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.

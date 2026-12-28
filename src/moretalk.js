@@ -54,7 +54,7 @@ Object.assign(TALK,{
  win17:[say('joeltwo','I AM... EXPERIENCING... A CALL-OUT FEE...'),say('hero','You did all right. You just never had anybody show you.'),say('joeltwo','IS IT... A GOOD JOB?'),say('hero','...Best there is.'),say('joeltwo','OH. GOOD.'),
   say('brenda','There is something in my lens again.'),say('dustin','That\'s the big lift. That one really does go to the bottom.'),say('hero','You said that last time.'),say('dustin','This one hasn\'t got any brakes. It\'s got to.'),say('goat','I should like to get off.'),say('hero','You\'re not on yet.'),say('goat','I should like to have it noted.')]});
 /* floor 23 knows about page two now */
-after(TALK.dennis18,'It\'s always good. Read page two',say('hero','I\'ve got page two in my pocket.'),say('toad','...Yeah. You have, haven\'t you.'));
+after(TALK.dennis23,'It\'s always good. Read page two',say('hero','I\'ve got page two in my pocket.'),say('toad','...Yeah. You have, haven\'t you.'));
 after(TALK.chairman,'It was a good van',say('hero','He took a door off its hinges for you. In a hotel. It says "no charge".'),say('chair','...Who told you about that?',1));
 ASK.push(
  ['Dr. Croak?',[say('toad','It\'s a family name.'),say('hero','And then they turned you into a...'),say('toad','I KNOW, Joel. Everybody down here knows. It was on the side of a mug.')],g=>g.floor>13],
