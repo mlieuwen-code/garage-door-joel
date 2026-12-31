@@ -71,7 +71,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `underart.js` | Their pictures, rooms, gear and music |
 | `undertalk.js` | Their words, people, jobs and memos |
 | `finale.js` | The last fight, the handle and the ending |
-| `crew.js` | The railing crew: six hard bosses for Overtime |
+| `crew.js` | The railing crew: the hard bosses for Overtime |
 | `overtime.js` | Overtime: endless jobs that keep getting harder |
 | `sound.js` | Music and sound effects |
 

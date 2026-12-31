@@ -19,7 +19,7 @@ function otTheme(){const o=G.ot,t=THEMES[G.floor-1];otTh={...t,key:o.key,boss:o.
 otTough=()=>PITY()*G.ot.T*Math.pow(1.16,G.ot.n-1)*Math.pow(1.2,otC('thick'));otMean=()=>PITY()*G.ot.M*Math.pow(1.12,G.ot.n-1)*Math.pow(1.15,otC('mean'));
 /* ---- the next job ---- */
 function otJob(){const o=G.ot;if(!o.q.length){o.q=[...OTF].sort(()=>R()-.5);if(o.q[0]===G.floor)o.q.push(o.q.shift())}const past=[o.key,o.boss],f=o.q.shift();o.key=pick(OTKEYS.filter(k=>!past.includes(k)));o.boss=pick(OTBOSS.filter(k=>!past.includes(k)));o.boss2=pick(OTBOSS.filter(k=>k!==o.boss));
- if(o.n%2===0){const L=o.crew||(o.crew=[...CREW.slice(0,5).sort(()=>R()-.5),'railf']);if(!L.length)L.push(...[...CREW].sort(()=>R()-.5));o.boss=L.shift();if(o.n%10===0)o.boss2=pick(CREW.filter(k=>k!==o.boss))}
+ if(o.n%2===0){const L=o.crew||(o.crew=(q=>[...q.slice(0,3),'railf',...q.slice(3)])(CREW.filter(k=>k!=='railf').sort(()=>R()-.5)));if(!L.length)L.push(...[...CREW].sort(()=>R()-.5));o.boss=L.shift();if(o.n%10===0)o.boss2=o.boss==='railp'?'railq':pick(CREW.filter(k=>k!==o.boss&&k!=='railp'))}
  Object.assign(G,{lay:1,fd:0,floor:f,seed:R()*1e9|0,rooms:{},broke:[],key:0,won:0,safe:0,toldKey:1,grave:null,curse:otC('goat')?['strike']:[],curseQ:null,prank:0,batt:3,job:null,done:0,fin:0});otTheme();G.time=otTh.time;$('panel').hidden=true;$('title').hidden=true;SCENE=null;begin()}
 function startOT(){const run=store.get('run'),own=run&&!run.G.ot&&(run.G.done||run.G.shift),vet=store.get('vet'),s=own?run:vet||run;if(run&&!run.G.ot)store.set('stash',run);else if(!run)store.del('stash');
  if(s){const c=JSON.parse(JSON.stringify(s));G=c.G;p=c.p}else{fresh();p.lv=20;p.k.hp+=80}
@@ -50,7 +50,8 @@ function otPage(){SFX.tap();mode='menu';$('title').hidden=true;SCENE={t:0,shake:
 
 /* ---- in the fight ---- */
 const spawnO=spawn;let otSecond=0;spawn=function(k,x,y,w){const e=spawnO(k,x,y,w);if(!G.ot||range||!e)return e;const big=k===G.ot.boss&&rooms[lock]?.type==='boss'||otSecond,key=k===G.ot.key&&rooms[lock]?.type==='key',T1=otTough();
- const base=big?2500*(otDouble(G.ot.n)?.62:1)*Math.pow(1.25,otC('boss'))*(k==='railf'?1.4:CREW.includes(k)?1.2:1):key?900:e.boss?540:46;e.hp=e.max=base*T1;e.dmg=Math.round((e.boss?16:14)*otMean());e.sp*=Math.pow(1.15,otC('quick'));e.osp=e.sp;e.xp=big?900:key?380:e.boss?180:32;e.c=big?260:key?90:e.boss?45:7;if(big){e.big=1;if(CREW.includes(k))e.dmg=Math.round(e.dmg*1.12);if(otC('boss'))e.angry=1}
+ const base=big?2500*(otDouble(G.ot.n)||k==='railp'||k==='railq'?.62:1)*Math.pow(1.25,otC('boss'))*(k==='railf'?1.4:CREWOUT[k]?1.2:1):key?900:e.boss?540:46;e.hp=e.max=base*T1;e.dmg=Math.round((e.boss?16:14)*otMean());e.sp*=Math.pow(1.15,otC('quick'));e.osp=e.sp;e.xp=big?900:key?380:e.boss?180:32;e.c=big?260:key?90:e.boss?45:7;if(big){e.big=1;if(CREWOUT[k])e.dmg=Math.round(e.dmg*1.12);if(otC('boss'))e.angry=1}
+ if(big&&!otSecond&&!otDouble(G.ot.n)&&k==='railp'){otSecond=1;e.x-=46;const b=spawn('railq',x+46,y,w);b.t=-1;otSecond=0}
  if(big&&!otSecond&&otDouble(G.ot.n)){otSecond=1;e.x-=52;const b=spawn(G.ot.boss2,x+52,y,w);b.t=-1;otSecond=0;bark(`${BNAME[G.ot.boss]} AND ${BNAME[G.ot.boss2]}! They have never even MET!`)}return e};
 const hordeO=horde;horde=function(m){hordeO(m);if(!G.ot||m.type!=='fight')return;const add=(k,big)=>{for(let t=0;t<30;t++){const x=(m.x+2+R()*(RW-4))*T,y=(m.y+2+R()*(RH-4))*T;if(Math.hypot(x-p.x,y-p.y)>60&&!solid(x,y)&&!blocked({w:7,h:6},x,y)){const e=spawn(k,x,y,.8);if(big){e.hp=e.max=e.hp*4;e.dmg=Math.round(e.dmg*1.25);e.sup=1}return e}}},q=G.floor===19;
  if(!q)for(let i=0;i<otC('crowd')*2;i++)add(pick(TH().bag));if(otC('sup')&&wave<=0&&!q)for(let i=0;i<otC('sup');i++)add(pick(TH().bag),1)};
@@ -69,7 +70,7 @@ const beginO=begin;begin=function(){if(G.ot){if(G.ot.over&&mode==='title')return
 const descO=descend;descend=function(){return G.ot?otDone():descO()};
 const sleepO=sleepMenu;sleepMenu=function(){return G.ot&&otC('couch')?talk(chat2(pick(["h:Where's the couch gone?|d:Men came. They had a form.|g:I ATE the form. It was too late."]))):sleepO()};
 const dusO=dustinMeet;dustinMeet=function(){return G.ot?false:dusO()};
-const talkO=talk;talk=function(lines,done){const cw=G?.ot&&CREW.find(k=>TALK[k]===lines);if(cw){const S=store.get('crew')||[];if(!S.includes(cw)){store.set('crew',[...S,cw]);return talkO(lines,done)}}if(G?.ot&&mode!=='title'&&(Object.keys(BNAME).some(k=>TALK[k]===lines)||lines===TALK['win'+FL()]||lines===TALK.again)){done?.();return}return talkO(lines,done)};
+const talkO=talk;talk=function(lines,done){const cw=G?.ot&&CREW.find(k=>TALK[k]===lines);if(cw){const S=store.get('crew2')||[];if(!S.includes(cw)){store.set('crew2',[...S,cw]);return talkO(lines,done)}}if(G?.ot&&mode!=='title'&&(Object.keys(BNAME).some(k=>TALK[k]===lines)||lines===TALK['win'+FL()]||lines===TALK.again)){done?.();return}return talkO(lines,done)};
 const pauseO=pauseMenu;pauseMenu=function(y){const was=mode;pauseO(y);if(!G.ot||was!=='play')return;const h=$('pin').querySelector('.hint');if(h)h.textContent=`Overtime, job ${G.ot.n}. ${G.ot.lives} ${G.ot.lives===1?'life':'lives'} left. The clock has stopped.`;const w=otList(G.ot.c,OTC),g=otList(G.ot.b,OTB);h?.insertAdjacentHTML('afterend',`${w?`<div class="otl">${w}</div>`:''}${g?`<div class="otl good">${g}</div>`:''}`);$('leave').insertAdjacentHTML('beforebegin','<button id="oquit">Clock off and go home</button>');
  $('oquit').onclick=()=>{if($('oquit').dataset.sure){SFX.no();otOver(1)}else{SFX.tap();$('oquit').dataset.sure=1;$('oquit').textContent='Sure? This ends the run'}}};
 $('pause').onclick=()=>pauseMenu();
