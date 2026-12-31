@@ -15,12 +15,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('condemned-'+k))}
 /* ---- the stats Joel ends up with once gear and perks are added ---- */
 const gear=s=>s==='trinket'&&p.cls==='tools'?null:s==='hat'&&cursed('shame')?SHAME:p.gear[s]>=0?GE(p.gear[s]):null;
 function stat(k){let v=p.k[k]||0;for(const s of['weapon','hat','boots','trinket']){const g=gear(s);if(g&&g[k]!==undefined&&!(s==='weapon'&&['dmg','rate','reach'].includes(k)))v+=g[k]}return v}
-const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6+Math.max(0,p.lv-13)*8)*(cursed('weak')?.8:1)),wpn=()=>gear('weapon')||GEAR[0],/* bonuses count for more on slow weapons and less on quick ones, so neither runs away with it */heft=w=>clamp(w.rate/.36,.3,1.7),dmgOf=()=>(wpn().dmg*(1+Math.min(12,TF()-1)*.12)+(stat('dmg')+(p.lv-1)*1.2)*heft(wpn()))*(cursed('soft')?.8:1)*(p.arm?1.75:1),rateOf=()=>wpn().rate/(1+stat('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0)+(p.hot>0?24:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
+const maxHp=()=>Math.round((60+stat('hp')+(p.lv-1)*6+Math.max(0,p.lv-13)*8)*(cursed('weak')?.8:1)*(1+.15*otB('hp'))),wpn=()=>gear('weapon')||GEAR[0],/* bonuses count for more on slow weapons and less on quick ones, so neither runs away with it */heft=w=>clamp(w.rate/.36,.3,1.7),dmgOf=()=>(wpn().dmg*(1+Math.min(12,TF()-1)*.12)+(stat('dmg')+(p.lv-1)*1.2)*heft(wpn()))*(cursed('soft')?.8:1)*(1+.15*otB('dmg'))*(p.arm?1.75:1),rateOf=()=>wpn().rate/(1+stat('rate'))/(1+.1*otB('rate')),speed=()=>78+stat('sp')+(p.ride>0?62:0)+(p.hot>0?24:0),need=()=>18+p.lv*14+Math.max(0,p.lv-5)**2*7;
 
 /* ---- building a floor: twelve rooms in a tree, plus one shortcut ---- */
 const EXIT=()=>({3:'Look at the door',8:'Take the lift',13:'Take the lift',17:'Take the lift',22:'Take the lift',23:'Pull the handle'})[G.floor]||'Take the stairs';
 function buildFloor(){sizeFloor();blocks=[];lights=[];zones=[];belts={};const n4=FL();
-  const N=!roomy()?12:G.floor===1?15:NROOMS[G.floor]||18;const r=seeded(G.seed);PZS={};let ok=false,cells,par,deg,dep,links;
+  const N=G.ot?9:!roomy()?12:G.floor===1?15:NROOMS[G.floor]||18;const r=seeded(G.seed);PZS={};let ok=false,cells,par,deg,dep,links;
   while(!ok){cells=[r()*GW*GH|0];par={};deg={[cells[0]]:0};dep={[cells[0]]:0};links=[];
     let guard=0;while(cells.length<N&&guard++<(N>12?1200:400)){const a=cells[r()*cells.length|0],d=[[1,0],[-1,0],[0,1],[0,-1]][r()*4|0],x=a%GW+d[0],y=(a/GW|0)+d[1],b=y*GW+x;if(x<0||y<0||x>=GW||y>=GH||deg[b]!==undefined||deg[a]>2)continue;cells.push(b);par[b]=a;deg[a]++;deg[b]=1;dep[b]=dep[a]+1;links.push([a,b])}
     const leaf=cells.filter(c=>deg[c]===1&&c!==cells[0]).sort((a,b)=>dep[b]-dep[a]);ok=cells.length===N&&leaf.length>=3&&dep[leaf[0]]>=4;
@@ -83,7 +83,7 @@ const KIND={dummy:{hp:999,sp:0,dmg:0,xp:0,c:0,w:6,h:5},mould:{hp:27,sp:29,dmg:11
 const PITY=()=>Math.max(.5,1-Math.max(0,(G.fd|0)-1)*.1);
 /* one number for each floor, tuned by measuring how much damage a run takes there. every floor has to be harder than the one before */
 const HARD=[1,1.9,2.6,3.9,5.1,6.7,9.4,10.9,12.2,13.4,14.3,15.1,15.8,16.5,17.1,17.7,18.3,18.9,19.5,20.1,20.8,21.5,22.2],HURT=[1,1.4,1.45,2.2,2.35,2.8,3.25,3.7,4,4.45,4.6,4.8,4.9,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.85,5.95,6.2];
-const TOUGH=()=>PITY()*(p.sub?1.4:p.cls?1.25:1)*(HARD[TF()-1]||22.2+(TF()-23)*.9),MEAN=()=>PITY()*(p.sub?1.45:p.cls?1.35:1)*(HURT[TF()-1]||6.7+(TF()-23)*.2);
+const TOUGH=()=>G.ot?otTough():PITY()*(p.sub?1.4:p.cls?1.25:1)*(HARD[TF()-1]||22.2+(TF()-23)*.9),MEAN=()=>G.ot?otMean():PITY()*(p.sub?1.45:p.cls?1.35:1)*(HURT[TF()-1]||6.7+(TF()-23)*.2);
 function spawn(k,x,y,wait=.7){if(FOES[k]&&!G.met_.includes(k)){G.met_.push(k);radio(FOES[k][1])}const b=KIND[k],f=TOUGH(),e={k,...b,max:b.hp*f,hp:b.hp*f,dmg:Math.round(b.dmg*MEAN()),x,y,vx:0,vy:0,t:R()*2,wait,stun:0,flash:0,a:0,f:0,face:1,st:'',n:0};ents.push(e);poof(x,y,'#fff6dc',8);return e}
 function poof(x,y,c,n=8,s=60){for(let i=0;i<n;i++){const a=R()*6.28,v=s*(.3+R());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.25+R()*.35,c,z:R()<.4?2:1})}}
 const word=(x,y,t,c='#fff')=>texts.push({x,y,t:String(t),c,l:.8});

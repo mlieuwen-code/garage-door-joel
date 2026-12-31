@@ -12,7 +12,9 @@ const THEMES=[
  {card:['Floor 4','The Subdivision'],tune:'sunny',bg:'#12261c',dark:.1,lamp:150,time:720,big:1,haz:'sprinkler',hazd:11,bag:['gnome','gnome','flamingo','gnome','duck'],late:['mower','mower','permit','flamingo'],key:'gking',boss:'manager',
   lockT:'The Show Home is by appointment only. The Gnome King took the keys. He took everyone\'s keys. He has a whole pond of keys.',keyT:'The Show Home keys! It is the red one on your map. The Regional Manager is inside. He will want to talk about synergy.',
   sk:{start:['#6fae5a','#67a552','#5b9648','#3f8a55'],fight:['#6fae5a','#67a552','#5b9648','#3f8a55'],loot:['#7ab35e','#71aa56','#649c4b','#3f8a55'],safe:['#8a5a3c','#966544','#734a30','#c9a06a'],key:['#86a94e','#7da047','#6e903d','#3f8a55'],boss:['#d9d0bc','#cfc5b0','#b9ae97','#e9e2d0']}}];
-const TH=()=>THEMES[Math.min(G.floor,THEMES.length)-1];
+/* overtime borrows a floor and changes who's on it */
+let otTh=null,otTough=null,otMean=null;const otC=k=>G?.ot?.c[k]|0,otB=k=>G?.ot?.b[k]|0;
+const TH=()=>G?.ot&&otTh||THEMES[Math.min(G.floor,THEMES.length)-1];
 /* what each boss can do: gap is seconds between moves, calm then angry */
 const BOSS={
  boiler:{gap:[2.1,1.5],m:['ring','spit'],shot:'fire',ring:'steam'},

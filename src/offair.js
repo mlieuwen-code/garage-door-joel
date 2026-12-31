@@ -1,5 +1,5 @@
 /* ---------- off the air: the warehouse has its cameras off, and floor 13 never had any. so nobody's watching, except the goat ---------- */
-const offAir=()=>!!G&&(FL()===8||FL()===13);
+const offAir=()=>!!G&&!G.ot&&(FL()===8||FL()===13);
 /* what would have been viewers is kept on tape and shown on the next floor, so he doesn't lose out */
 const addViewA=addView;addView=function(n){if(offAir()&&!range){G.tape=(G.tape||0)+n;G.tapeF=FL();return}const t=G.tape;if(t>0&&!range&&mode==='play'){G.tape=0;SFX.level();word(p.x,p.y-36,'BACK ON THE AIR','#ff5fa8');queue.push({t:G.tapeF===13?'I could not see any of that last floor. Dustin filmed it on his phone. It is mostly his thumb. They LOVE it.':'We are back ON THE AIR! The goat remembered everything, so I have acted out the whole warehouse. With voices. They LOVE it.'});n+=t}addViewA(n)};
 const fanA=fan;fan=function(t,f){if(!offAir())fanA(t,f)};
