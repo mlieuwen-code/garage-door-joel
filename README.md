@@ -74,6 +74,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `crew.js` | The railing crew: the hard bosses for Overtime |
 | `overtime.js` | Overtime: endless jobs that keep getting harder |
 | `pixelfx.js` | Explosions, spells and hit effects, made with PixelFX (MIT, see LICENSE-pixelfx.txt) |
+| `titleart.js` | The title screen |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
