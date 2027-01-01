@@ -73,6 +73,7 @@ Everything is plain JavaScript in `src/`. All the art and sound is made in code,
 | `finale.js` | The last fight, the handle and the ending |
 | `crew.js` | The railing crew: the hard bosses for Overtime |
 | `overtime.js` | Overtime: endless jobs that keep getting harder |
+| `pixelfx.js` | Explosions, spells and hit effects, made with PixelFX (MIT, see LICENSE-pixelfx.txt) |
 | `sound.js` | Music and sound effects |
 
 Fonts: Silkscreen and VT323, both under the SIL Open Font License.
