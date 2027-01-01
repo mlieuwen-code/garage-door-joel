@@ -4637,8 +4637,8 @@ function ttWho(){const r=store.get('run'),L=Object.keys(r?.G?.kc||{}).filter(k=>
 const ttInk={};function inkOf(k,c){const id=k+c;if(ttInk[id])return ttInk[id];const a=ART[k],q=document.createElement('canvas');q.width=a.width;q.height=a.height;const x=q.getContext('2d');x.drawImage(a,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,q.width,q.height);return ttInk[id]=q}
 const ttGlow=(x,y,r,c,a=1,sy=1)=>{X.save();X.globalCompositeOperation='lighter';X.globalAlpha=a;X.translate(x,y);X.scale(1,sy);const g=X.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,c);g.addColorStop(1,'#0000');X.fillStyle=g;X.fillRect(-r,-r,r*2,r*2);X.restore()};
 const ttFx=(k,x,y)=>TT.fx.push({k,x,y,t:0});
-/* always the original: orange cap, winding bar */
-titleJoel=n=>['hs'+n,ART.h_bar];
+/* whatever he's got on in the saved game, finished or not. before there's a save, the orange cap and the winding bar */
+titleJoel=function(n){const s=store.get('run');if(!s||!s.p)return['hs'+n,ART.h_bar];const p0=p,G0=G;try{p=s.p;G=s.G;return[dressed('s',n),heldOf(wpn())]}catch(e){return['hs'+n,ART.h_bar]}finally{p=p0;G=G0}};
 titlePic=function(t){if(t>tjAt||tjAt>t+3){tjAt=t+1;const a=titleJoel(1),b=titleJoel(2);tjN=[a[0],b[0]];tjW=a[1]}
  const dt=clamp(t-TT.l,0,.05);TT.l=t;const fl=titleFloor(),W=112,H=78,cx=VW/2|0,S=3;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;
  /* walk, stop, hit something, walk on */
